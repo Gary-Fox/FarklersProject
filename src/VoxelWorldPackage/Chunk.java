@@ -482,6 +482,56 @@ public class Chunk {
     private void generateAlienTerrain(int seed)
     {
         
+        // Low persistence = smooth hills; larger feature size = wider shapes
+        SimplexNoise hills = new SimplexNoise(100, 0.45, seed); //Should be fairly flat terrain with little variation
+        SimplexNoise mountains = new SimplexNoise(28, 0.65, seed + 1); //Should be hyper vertical structures
+        
+        Blocks = new Block[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
+        
+        for (int x = 0; x < CHUNK_SIZE; x++) 
+        {
+            for (int z = 0; z < CHUNK_SIZE; z++) 
+            {
+                // World block coordinates, so neighboring chunks would line up
+                int wx = StartX / CUBE_LENGTH + x;
+                int wz = StartZ / CUBE_LENGTH + z;
+                
+                // 2D noise per column
+                double base = hills.getNoise(wx, wz);               // about -1 to 1
+                double m = (mountains.getNoise(wx, wz) + 1) / 2;    // 0 to 1
+                m = m * m * m * m;                                      // cubing makes mountains rare
+                
+                //Adds sea level
+                int height = (int) (SEA_LEVEL + base * 4 + m * (CHUNK_SIZE - SEA_LEVEL - 2));
+                
+                //MAximum height
+                height = Math.max(1, Math.min(CHUNK_SIZE - 1, height));
+                
+                // Fill the column in layers bottom to top
+                for (int y = 0; y < CHUNK_SIZE; y++) 
+                {
+                    Block.BlockType type = null;    // null = air
+                    if (y == 0) {
+                        type = Block.BlockType.BlockType_Bedrock;
+                    } else if (y < height - 3) {
+                        type = Block.BlockType.BlockType_Sand;
+                    } else if (y < height) {
+                        type = Block.BlockType.BlockType_Stone;
+                    } else if (y == height) {
+                        type = (height <= SEA_LEVEL + 1) 
+                                ? Block.BlockType.BlockType_Dirt     // beaches
+                                : Block.BlockType.BlockType_Grass;
+                    } else if (y <= SEA_LEVEL) {
+                        type = Block.BlockType.BlockType_Bedrock;     // lakes
+                    }
+                    
+                    if (type != null) 
+                    {
+                        Blocks[x][y][z] = new Block(type);
+                    }
+                }
+            }   
+        }
     }
     
     //method: cleanup()
