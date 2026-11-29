@@ -483,12 +483,12 @@ public class Chunk {
     {
         
         // Low persistence = smooth hills; larger feature size = wider shapes
-        SimplexNoise hills = new SimplexNoise(88, 0.45, seed); //Should be fairly flat terrain with little variation
+        SimplexNoise hills = new SimplexNoise(65, 0.45, seed); //Should be fairly flat terrain with little variation
         //28 0.65 : somewhat desired results
         // 65 0.85 : The Maze(tm)
         //75 0.75 : More Karst like plateaus
-        SimplexNoise Karst = new SimplexNoise(80, 0.75, seed + 1); //Should be hyper vertical structures
-        SimplexNoise pillars = new SimplexNoise(65, 0.65, seed + 2);
+        SimplexNoise Karst = new SimplexNoise(85, 0.75, seed + 1); //Should be hyper vertical structures
+        //SimplexNoise pillars = new SimplexNoise(65, 0.65, seed + 2);
         
         Blocks = new Block[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
         
@@ -501,15 +501,15 @@ public class Chunk {
                 int wz = StartZ / CUBE_LENGTH + z;
                 
                 // 2D noise per column
-                double base = hills.getNoise(wx, wz);               // about -1 to 1
+                double base = (hills.getNoise(wx, wz) - 0.15);  // about -1 to 1, minus 0.15 for more visible water
                 double m = (Karst.getNoise(wx, wz) + 1) / 2;    // 0 to 1
-                m = m * m * m * m; //* m;                              // More m's means more rare
+                m = m * m * m * m;                              // More m's means more rare
                 //Trying my darndest to get am mix of Karst with pillars
-                double n = (pillars.getNoise(wx, wz));
-                n = n * n * n;
+                //double n = (pillars.getNoise(wx, wz));
+                //n = n * n * n; //* n;
                 
                 //Adds sea level
-                int height = (int) (SEA_LEVEL + base * 4 + m + n * (CHUNK_SIZE - SEA_LEVEL - 2));
+                int height = (int) (SEA_LEVEL + base * 4 + m * (CHUNK_SIZE - SEA_LEVEL - 2));
                 
                 //MAximum height
                 height = Math.max(1, Math.min(CHUNK_SIZE - 1, height));
