@@ -475,6 +475,8 @@ public class Chunk {
         }
     }
     
+    //method: cleanup()
+    //purpose:  deletes the grapgics buffers to load additional data while forgeting the old.
     public void cleanup() {
         glDeleteBuffers(VBOVertexHandle);
         glDeleteBuffers(VBOColorHandle);
@@ -482,7 +484,7 @@ public class Chunk {
     }
 
     
-    public Chunk(int startX, int startY, int startZ, int seed) 
+    public Chunk(int startX, int startY, int startZ, int seed, int terrainFlag) 
     {
 
         //height = (startY + (int)(100*noise.getNoise(i,j,k)) * CUBE_LENGTH);
@@ -493,9 +495,7 @@ public class Chunk {
             System.out.print("ER-ROAR!");
             e.printStackTrace();
         }
-        
-        
-        
+
         // Initialize handles exactly once here
         VBOColorHandle = glGenBuffers();
         VBOVertexHandle = glGenBuffers();
@@ -505,7 +505,13 @@ public class Chunk {
         StartY = startY;
         StartZ = startZ;
         
-        generateTerrain(seed);
+        if(terrainFlag == 1)
+        {
+            //generateAlienTerrain(seed);
+        }else
+        {
+            generateTerrain(seed);
+        }
         rebuildMesh(startX, startY, startZ);
 
     }

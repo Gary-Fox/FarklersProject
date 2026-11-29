@@ -204,11 +204,11 @@ public class FPCameraController
             {
                 int chunkOffsetX = Chunk.CHUNK_SIZE * (2 * i);
                 int chunkOffsetZ = Chunk.CHUNK_SIZE * (2 * j);
-                listOfChunks.add(new Chunk(0 + chunkOffsetX, 0, 0 + chunkOffsetZ, randomSeed));
+                listOfChunks.add(new Chunk(0 + chunkOffsetX, 0, 0 + chunkOffsetZ, randomSeed, 0));
             }
         }
          
-        testChunk = new Chunk(0, 0, 0, randomSeed);
+        testChunk = new Chunk(0, 0, 0, randomSeed, 0);
         g.setSavedSeed(randomSeed);
 
         //istOfChunks.add(testChunk);
@@ -397,7 +397,7 @@ public class FPCameraController
             for (int j = -WORLD_SIZE; j <= WORLD_SIZE; j++) {
                 int chunkOffsetX = Chunk.CHUNK_SIZE * (2 * i);
                 int chunkOffsetZ = Chunk.CHUNK_SIZE * (2 * j);
-                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed));
+                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed, 0));
             }
         }
     }
