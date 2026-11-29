@@ -209,7 +209,8 @@ public class FPCameraController
          
             time = Sys.getTime();
             lastTime = time;
-            if (!guiVisible) {
+            if (!guiVisible) 
+            {
                 //distance in mouse movement
                 //from the last getDX() call.
                 dx = Mouse.getDX();
@@ -248,17 +249,31 @@ public class FPCameraController
                 {
                     this.moveDown(movementSpeed);
                 }
-                if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT))
+                //Controls which terrain generation we're working with
+                if(Keyboard.isKeyDown(Keyboard.KEY_0))
+                {
+                    terrainFlag = 0;
+                    generateWorld();
+                }
+                if(Keyboard.isKeyDown(Keyboard.KEY_1))
+                {
+                    terrainFlag = 1;
+                    generateWorld();
+                }
+                //Sprint button
+                if (Keyboard.isKeyDown(Keyboard.KEY_Q) || Keyboard.isKeyDown(Keyboard.KEY_RSHIFT))
                 {
                     movementSpeed = .70f;
                 }
+                //Unsprints after release (Definatley could refactor this...)
                 else
                 {
                     movementSpeed = .35f;
                 }
             }      
             
-            while (Keyboard.next()) {
+            while (Keyboard.next()) 
+            {
                 // Check if the event is a key press (not a release)
                 if (Keyboard.getEventKeyState()) {
                     int key = Keyboard.getEventKey();
@@ -278,48 +293,6 @@ public class FPCameraController
                     }
                 }
             }   
-            
-
-            this.yaw(dx * mouseSensitivity);
-            this.pitch(dy * mouseSensitivity);
-            //when passing in the distance to move
-            //we times the movementSpeed with dt this is a time scale
-            //so if its a slow frame u move more then a fast frame
-            //so on a slow computer you move just as fast as on a fast computer
-            if (Keyboard.isKeyDown(Keyboard.KEY_W))//move forward
-            {
-                this.walkForward(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_S))//move backwards
-            {
-                this.walkBackwards(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_A))//strafe left 
-            {
-                this.strafeLeft(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_D))//strafe right 
-            {
-                this.strafeRight(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_SPACE))//move up 
-            {
-                this.moveUp(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) 
-            {
-                this.moveDown(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT))
-            {
-                movementSpeed = .70f;
-            }
-            else
-            {
-                movementSpeed = .35f;
-            }
-
-            //if (Keyboard.)
 
             //set the modelview matrix back to the identity
             glLoadIdentity();

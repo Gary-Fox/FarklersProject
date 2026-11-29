@@ -475,6 +475,15 @@ public class Chunk {
         }
     }
     
+    //TO DO
+    // Method: generateAlienTerrain
+    // Purpose: fills Blocks with a layered heightmap from two simplex noises,
+    // Generally uneven flat land with sudden spikes/hyper-terrain, like Dragon-Ball babeee
+    private void generateAlienTerrain(int seed)
+    {
+        
+    }
+    
     //method: cleanup()
     //purpose:  deletes the grapgics buffers to load additional data while forgeting the old.
     public void cleanup() {
@@ -507,7 +516,7 @@ public class Chunk {
         
         if(terrainFlag == 1)
         {
-            //generateAlienTerrain(seed);
+            generateAlienTerrain(seed);
         }else
         {
             generateTerrain(seed);
