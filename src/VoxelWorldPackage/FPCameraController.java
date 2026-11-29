@@ -52,6 +52,8 @@ public class FPCameraController
     //private final int WORLD_SIZE = 2;
     private boolean guiVisible = false;
     private GUI g;
+    private int terrainFlag = 0;
+    //terrain
 
     
     private Chunk testChunk;
@@ -191,39 +193,10 @@ public class FPCameraController
         float movementSpeed = .35f;
         //hide the mouse
         Mouse.setGrabbed(true);
-        int chunkOffset = Chunk.CHUNK_SIZE;
+        //int chunkOffset = Chunk.CHUNK_SIZE;
         
-        
-
-        //Creating algorithm for a square of chunks
-        //The square should be SIZE distance away from where the player is (center of the square)
-        //SIZE distance north, south, east, west, and along the diagonals
-        for(int i = -WORLD_SIZE; i <= WORLD_SIZE; i++) 
-        {
-            for(int j = -WORLD_SIZE; j <= WORLD_SIZE; j++)
-            {
-                int chunkOffsetX = Chunk.CHUNK_SIZE * (2 * i);
-                int chunkOffsetZ = Chunk.CHUNK_SIZE * (2 * j);
-                listOfChunks.add(new Chunk(0 + chunkOffsetX, 0, 0 + chunkOffsetZ, randomSeed, 0));
-            }
-        }
-         
-        testChunk = new Chunk(0, 0, 0, randomSeed, 0);
+        testChunk = new Chunk(0, 0, 0, randomSeed, terrainFlag);
         g.setSavedSeed(randomSeed);
-
-        //istOfChunks.add(testChunk);
-        //Adding more chunks to showcase randomization
-        //listOfChunks.add(new Chunk(0 + (testChunk.CHUNK_SIZE * 2), 0 + (testChunk.CHUNK_SIZE * 2), 0 + (2 * testChunk.CHUNK_SIZE)));
-        /*
-        listOfChunks.add(new Chunk(0 + testChunk.CHUNK_SIZE * 2, 0, 0 + testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 - testChunk.CHUNK_SIZE * 2, 0, 0 - testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 + testChunk.CHUNK_SIZE * 2, 0, 0 - testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 - testChunk.CHUNK_SIZE * 2, 0, 0 + testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0, 0, 0 + testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0, 0, 0 - testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 + testChunk.CHUNK_SIZE * 2, 0, 0, randomSeed));
-        listOfChunks.add(new Chunk(0 - testChunk.CHUNK_SIZE * 2, 0, 0, randomSeed));
-        */
         
         //Creating algorithm for a square of chunks
         //The square should be SIZE distance away from where the player is (center of the square)
@@ -397,7 +370,7 @@ public class FPCameraController
             for (int j = -WORLD_SIZE; j <= WORLD_SIZE; j++) {
                 int chunkOffsetX = Chunk.CHUNK_SIZE * (2 * i);
                 int chunkOffsetZ = Chunk.CHUNK_SIZE * (2 * j);
-                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed, 0));
+                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed, terrainFlag));
             }
         }
     }
