@@ -47,6 +47,8 @@ public class FPCameraController
     private float pitch = 0.0f;
     private Vector3Float me;
     private final int WORLD_SIZE = 2;
+    private boolean guiVisible = false;
+    private GUI g;
     
     private Chunk testChunk;
     List<Chunk> listOfChunks = new ArrayList<>();
@@ -64,6 +66,8 @@ public class FPCameraController
         lPosition.x = 0f;
         lPosition.y = 15f;
         lPosition.z = 0f;
+        
+        g = new GUI(this);
     }
     
     //Method: yaw
@@ -187,6 +191,7 @@ public class FPCameraController
         
         
         testChunk = new Chunk(0, 0, 0, randomSeed);
+        g.setSavedSeed(randomSeed);
 
         //istOfChunks.add(testChunk);
         //Adding more chunks to showcase randomization
@@ -205,69 +210,83 @@ public class FPCameraController
         //Creating algorithm for a square of chunks
         //The square should be SIZE distance away from where the player is (center of the square)
         //SIZE distance north, south, east, west, and along the diagonals
-        for(int i = -WORLD_SIZE; i <= WORLD_SIZE; i++) 
-        {
-            for(int j = -WORLD_SIZE; j <= WORLD_SIZE; j++)
-            {
-                int chunkOffsetX = Chunk.CHUNK_SIZE * (2 * i);
-                int chunkOffsetZ = Chunk.CHUNK_SIZE * (2 * j);
-                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed));
-            }
-        }
-         
-        
+        generateWorld();
         
         while (!Display.isCloseRequested() &&
         !Keyboard.isKeyDown(Keyboard.KEY_ESCAPE))
         {
             time = Sys.getTime();
             lastTime = time;
-            //distance in mouse movement
-            //from the last getDX() call.
-            dx = Mouse.getDX();
-            //distance in mouse movement
-            //from the last getDY() call.
-            dy = Mouse.getDY();
+            if (!guiVisible) {
+                //distance in mouse movement
+                //from the last getDX() call.
+                dx = Mouse.getDX();
+                //distance in mouse movement
+                //from the last getDY() call.
+                dy = Mouse.getDY();
+
+                this.yaw(dx * mouseSensitivity);
+                this.pitch(dy * mouseSensitivity); 
+                //when passing in the distance to move
+                //we times the movementSpeed with dt this is a time scale
+                //so if its a slow frame u move more then a fast frame
+                //so on a slow computer you move just as fast as on a fast computer
+                //REPLACE WITH A SWITCH CASE??? Jeez
+                if (Keyboard.isKeyDown(Keyboard.KEY_W))//move forward
+                {
+                    this.walkForward(movementSpeed);
+                }
+                if (Keyboard.isKeyDown(Keyboard.KEY_S))//move backwards
+                {
+                    this.walkBackwards(movementSpeed);
+                }
+                if (Keyboard.isKeyDown(Keyboard.KEY_A))//strafe left 
+                {
+                    this.strafeLeft(movementSpeed);
+                }
+                if (Keyboard.isKeyDown(Keyboard.KEY_D))//strafe right 
+                {
+                    this.strafeRight(movementSpeed);
+                }
+                if (Keyboard.isKeyDown(Keyboard.KEY_SPACE))//move up 
+                {
+                    this.moveUp(movementSpeed);
+                }
+                if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) 
+                {
+                    this.moveDown(movementSpeed);
+                }
+                if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT))
+                {
+                    movementSpeed = .70f;
+                }
+                else
+                {
+                    movementSpeed = .35f;
+                }
+            }      
             
-            this.yaw(dx * mouseSensitivity);
-            this.pitch(dy * mouseSensitivity);
-            //when passing in the distance to move
-            //we times the movementSpeed with dt this is a time scale
-            //so if its a slow frame u move more then a fast frame
-            //so on a slow computer you move just as fast as on a fast computer
-            //REPLACE WITH A SWITCH CASE??? Jeez
-            if (Keyboard.isKeyDown(Keyboard.KEY_W))//move forward
-            {
-                this.walkForward(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_S))//move backwards
-            {
-                this.walkBackwards(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_A))//strafe left 
-            {
-                this.strafeLeft(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_D))//strafe right 
-            {
-                this.strafeRight(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_SPACE))//move up 
-            {
-                this.moveUp(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_LSHIFT)) 
-            {
-                this.moveDown(movementSpeed);
-            }
-            if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT))
-            {
-                movementSpeed = .70f;
-            }
-            else
-            {
-                movementSpeed = .35f;
-            }
+            while (Keyboard.next()) {
+                // Check if the event is a key press (not a release)
+                if (Keyboard.getEventKeyState()) {
+                    int key = Keyboard.getEventKey();
+
+                    if (key == Keyboard.KEY_TAB) {
+                        if (!g.getBuildComplete() && !guiVisible)
+                        {
+                            guiVisible = true;
+                            Mouse.setGrabbed(false);
+                            g.buildGUI();                  
+                        } else if (g.getBuildComplete() && guiVisible) {
+                            guiVisible = false;
+                            Mouse.setGrabbed(true);
+                            g.destroyGUI();
+                        }
+                        System.out.println("Toggle is now: " + guiVisible);
+                    }
+                }
+            }   
+            
             //if (Keyboard.)
             //set the modelview matrix back to the identity
             glLoadIdentity();
@@ -276,6 +295,10 @@ public class FPCameraController
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
             //you would draw your scene here.
             render();
+            
+            if (guiVisible) {
+                g.renderGUI();
+            } 
             //draw the buffer to the screen
             Display.update();
             Display.sync(60);
@@ -290,6 +313,7 @@ public class FPCameraController
     //Purpose: Draw out graphics into world space, creating the world for exploration
     private void render() 
     {
+        System.out.println(randomSeed);
         try
         {
             
@@ -300,5 +324,27 @@ public class FPCameraController
             }
         }catch(Exception e){e.printStackTrace();}
     }
+    
+    private void generateWorld() {
+        for (Chunk c : listOfChunks) {
+            c.cleanup();
+        }
+        listOfChunks.clear();
+        for (int i = -WORLD_SIZE; i <= WORLD_SIZE; i++) {
+            for (int j = -WORLD_SIZE; j <= WORLD_SIZE; j++) {
+                int chunkOffsetX = Chunk.CHUNK_SIZE * (2 * i);
+                int chunkOffsetZ = Chunk.CHUNK_SIZE * (2 * j);
+                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed));
+            }
+        }
+    }
+
+    
+    public void updateSeed(int newSeed) {
+        randomSeed = newSeed;
+        g.setSavedSeed(newSeed);
+        guiVisible = false;
+        generateWorld();
+    }   
 }
 
