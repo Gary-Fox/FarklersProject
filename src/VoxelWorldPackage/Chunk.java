@@ -483,8 +483,12 @@ public class Chunk {
     {
         
         // Low persistence = smooth hills; larger feature size = wider shapes
-        SimplexNoise hills = new SimplexNoise(100, 0.45, seed); //Should be fairly flat terrain with little variation
-        SimplexNoise mountains = new SimplexNoise(28, 0.65, seed + 1); //Should be hyper vertical structures
+        SimplexNoise hills = new SimplexNoise(88, 0.45, seed); //Should be fairly flat terrain with little variation
+        //28 0.65 : somewhat desired results
+        // 65 0.85 : The Maze(tm)
+        //75 0.75 : More Karst like plateaus
+        SimplexNoise Karst = new SimplexNoise(80, 0.75, seed + 1); //Should be hyper vertical structures
+        SimplexNoise pillars = new SimplexNoise(65, 0.65, seed + 2);
         
         Blocks = new Block[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
         
@@ -498,11 +502,14 @@ public class Chunk {
                 
                 // 2D noise per column
                 double base = hills.getNoise(wx, wz);               // about -1 to 1
-                double m = (mountains.getNoise(wx, wz) + 1) / 2;    // 0 to 1
-                m = m * m * m * m;                                      // cubing makes mountains rare
+                double m = (Karst.getNoise(wx, wz) + 1) / 2;    // 0 to 1
+                m = m * m * m * m; //* m;                              // More m's means more rare
+                //Trying my darndest to get am mix of Karst with pillars
+                double n = (pillars.getNoise(wx, wz));
+                n = n * n * n;
                 
                 //Adds sea level
-                int height = (int) (SEA_LEVEL + base * 4 + m * (CHUNK_SIZE - SEA_LEVEL - 2));
+                int height = (int) (SEA_LEVEL + base * 4 + m + n * (CHUNK_SIZE - SEA_LEVEL - 2));
                 
                 //MAximum height
                 height = Math.max(1, Math.min(CHUNK_SIZE - 1, height));
@@ -524,6 +531,15 @@ public class Chunk {
                     } else if (y <= SEA_LEVEL) {
                         type = Block.BlockType.BlockType_Bedrock;     // lakes
                     }
+                    
+                    //Need a way to tell if the block below is a dirt block
+                    //That way if this block is empty, then we can make it a grass block
+                    /*
+                    if(Blocks[x][y-1][z])
+                    {
+                        
+                    }
+                    */
                     
                     if (type != null) 
                     {

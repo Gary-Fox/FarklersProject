@@ -250,15 +250,31 @@ public class FPCameraController
                     this.moveDown(movementSpeed);
                 }
                 //Controls which terrain generation we're working with
+                //Should only swap/regenerate if we're not alread in the current type
                 if(Keyboard.isKeyDown(Keyboard.KEY_0))
                 {
-                    terrainFlag = 0;
-                    generateWorld();
+                    if(!(terrainFlag == 0))
+                    {
+                        terrainFlag = 0;
+                        generateWorld();
+                    }
+
                 }
                 if(Keyboard.isKeyDown(Keyboard.KEY_1))
                 {
-                    terrainFlag = 1;
-                    generateWorld();
+                    if(!(terrainFlag == 1))
+                    {
+                        terrainFlag = 1;
+                        generateWorld();
+                    }
+                }
+                //Regenerate seed to show off terrain generation
+                //DEBUG TOOL
+                if(Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) && 
+                        Keyboard.isKeyDown(Keyboard.KEY_EQUALS))
+                {
+                  randomSeed = r.nextInt();
+                  generateWorld();
                 }
                 //Sprint button
                 if (Keyboard.isKeyDown(Keyboard.KEY_Q) || Keyboard.isKeyDown(Keyboard.KEY_RSHIFT))
