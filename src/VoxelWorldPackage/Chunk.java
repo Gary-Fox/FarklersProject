@@ -456,48 +456,109 @@ public class Chunk {
                 return new float[]
                 {
                      // BOTTOM QUAD(DOWN=+Y)
-
+                    x + offset*5, y + offset*13,
+                    x + offset*4, y + offset*13,
+                    x + offset*4, y + offset*12,
+                    x + offset*5, y + offset*12,
                     // TOP!
-
+                    x + offset*5, y + offset*13,
+                    x + offset*4, y + offset*13,
+                    x + offset*4, y + offset*12,
+                    x + offset*5, y + offset*12,
                     // FRONT QUAD
-
+                    x + offset*4, y + offset*12,
+                    x + offset*5, y + offset*12,
+                    x + offset*5, y + offset*13,
+                    x + offset*4, y + offset*13,
                     // BACK QUAD
-
+                    x + offset*5, y + offset*13,
+                    x + offset*4, y + offset*13,
+                    x + offset*4, y + offset*12,
+                    x + offset*5, y + offset*12,
                     // LEFT QUAD
-
+                    x + offset*4, y + offset*12,
+                    x + offset*5, y + offset*12,
+                    x + offset*5, y + offset*13,
+                    x + offset*4, y + offset*13,
                     // RIGHT QUAD
+                    x + offset*4, y + offset*12,
+                    x + offset*5, y + offset*12,
+                    x + offset*5, y + offset*13,
+                    x + offset*4, y + offset*13
                 };
-            //Skull front(6, 12) sides(7, 12) top(8, 12) bottom(9, 12)
+            //Skull front(9, 12) sides/Bottom(7, 12) top(8, 12)
+            // I was gonna use the pumpkin face at (6, 12), but I liked the three dots better
             case 9:
                 return new float[]
                 {
-                     // BOTTOM QUAD(DOWN=+Y)
-
                     // TOP!
-
+                    x + offset*9, y + offset*13,
+                    x + offset*8, y + offset*13,
+                    x + offset*8, y + offset*12,
+                    x + offset*9, y + offset*12,
+                    
+                     // BOTTOM QUAD(DOWN=+Y)
+                     x + offset*8, y + offset*13,
+                    x + offset*7, y + offset*13,
+                    x + offset*7, y + offset*12,
+                    x + offset*8, y + offset*12,
+                    
                     // FRONT QUAD
-
+                    x + offset*9, y + offset*13,
+                    x + offset*10, y + offset*13,
+                    x + offset*10, y + offset*12,
+                    x + offset*9, y + offset*12,
+                    
                     // BACK QUAD
-
+                    x + offset*8, y + offset*13,
+                    x + offset*7, y + offset*13,
+                    x + offset*7, y + offset*12,
+                    x + offset*8, y + offset*12,
                     // LEFT QUAD
-
+                    x + offset*7, y + offset*12,
+                    x + offset*8, y + offset*12,
+                    x + offset*8, y + offset*13,
+                    x + offset*7, y + offset*13,
                     // RIGHT QUAD
+                    x + offset*7, y + offset*12,
+                    x + offset*8, y + offset*12,
+                    x + offset*8, y + offset*13,
+                    x + offset*7, y + offset*13
                 };                
             //SpongeFungus (6, 13)
             case 10:
                 return new float[]
                 {
                      // BOTTOM QUAD(DOWN=+Y)
-
+                    x + offset*7, y + offset*14,
+                    x + offset*6, y + offset*14,
+                    x + offset*6, y + offset*13,
+                    x + offset*7, y + offset*13,
                     // TOP!
-
+                    x + offset*7, y + offset*14,
+                    x + offset*6, y + offset*14,
+                    x + offset*6, y + offset*13,
+                    x + offset*7, y + offset*13,
                     // FRONT QUAD
-
+                    x + offset*6, y + offset*13,
+                    x + offset*7, y + offset*13,
+                    x + offset*7, y + offset*14,
+                    x + offset*6, y + offset*14,
                     // BACK QUAD
-
+                    x + offset*7, y + offset*14,
+                    x + offset*6, y + offset*14,
+                    x + offset*6, y + offset*13,
+                    x + offset*7, y + offset*13,
                     // LEFT QUAD
-
+                    x + offset*6, y + offset*13,
+                    x + offset*7, y + offset*13,
+                    x + offset*7, y + offset*14,
+                    x + offset*6, y + offset*14,
                     // RIGHT QUAD
+                    x + offset*6, y + offset*13,
+                    x + offset*7, y + offset*13,
+                    x + offset*7, y + offset*14,
+                    x + offset*6, y + offset*14
                 };                
             //AlienStone (5, 13)
             case 11:
@@ -688,13 +749,13 @@ public class Chunk {
                     if (y == 0) {
                         type = Block.BlockType.BlockType_Bedrock;
                     } else if (y < height - 3) {
-                        type = Block.BlockType.BlockType_Sand;
+                        type = Block.BlockType.BlockType_OxygenOre;
                     } else if (y < height) {
                         type = Block.BlockType.BlockType_Stone;
                     } else if (y == height) {
                         type = (height <= SEA_LEVEL + 1) 
-                                ? Block.BlockType.BlockType_Dirt     // beaches
-                                : Block.BlockType.BlockType_DeepStone;
+                                ? Block.BlockType.BlockType_SpongeFungus     // beaches
+                                : Block.BlockType.BlockType_Skull;
                     } else if (y <= SEA_LEVEL) {
                         type = Block.BlockType.BlockType_Flurp;     // lakes
                     }
