@@ -56,6 +56,8 @@ public class FPCameraController
     private Random r = new Random();
     private int randomSeed = r.nextInt();
     
+    private int terrainFlag = 0;
+    
     //Method: FPCameraController
     //Purpose: Initializes a camera position within 3D world coordinates
     public FPCameraController(float x, float y, float z)
@@ -190,22 +192,8 @@ public class FPCameraController
         int chunkOffset = Chunk.CHUNK_SIZE;
         
         
-        testChunk = new Chunk(0, 0, 0, randomSeed);
+        testChunk = new Chunk(0, 0, 0, randomSeed, terrainFlag);
         g.setSavedSeed(randomSeed);
-
-        //istOfChunks.add(testChunk);
-        //Adding more chunks to showcase randomization
-        //listOfChunks.add(new Chunk(0 + (testChunk.CHUNK_SIZE * 2), 0 + (testChunk.CHUNK_SIZE * 2), 0 + (2 * testChunk.CHUNK_SIZE)));
-        /*
-        listOfChunks.add(new Chunk(0 + testChunk.CHUNK_SIZE * 2, 0, 0 + testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 - testChunk.CHUNK_SIZE * 2, 0, 0 - testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 + testChunk.CHUNK_SIZE * 2, 0, 0 - testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 - testChunk.CHUNK_SIZE * 2, 0, 0 + testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0, 0, 0 + testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0, 0, 0 - testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 + testChunk.CHUNK_SIZE * 2, 0, 0, randomSeed));
-        listOfChunks.add(new Chunk(0 - testChunk.CHUNK_SIZE * 2, 0, 0, randomSeed));
-        */
         
         //Creating algorithm for a square of chunks
         //The square should be SIZE distance away from where the player is (center of the square)
@@ -263,6 +251,33 @@ public class FPCameraController
                 else
                 {
                     movementSpeed = .35f;
+                }
+                //Controls which terrain generation we're working with
+                //Should only swap/regenerate if we're not alread in the current type
+                if(Keyboard.isKeyDown(Keyboard.KEY_0))
+                {
+                    if(!(terrainFlag == 0))
+                    {
+                        terrainFlag = 0;
+                        generateWorld();
+                    }
+
+                }
+                if(Keyboard.isKeyDown(Keyboard.KEY_1))
+                {
+                    if(!(terrainFlag == 1))
+                    {
+                        terrainFlag = 1;
+                        generateWorld();
+                    }
+                }
+                //Regenerate seed to show off terrain generation
+                //DEBUG TOOL
+                if(Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) && 
+                        Keyboard.isKeyDown(Keyboard.KEY_EQUALS))
+                {
+                  randomSeed = r.nextInt();
+                  generateWorld();
                 }
             }      
             
@@ -334,7 +349,7 @@ public class FPCameraController
             for (int j = -WORLD_SIZE; j <= WORLD_SIZE; j++) {
                 int chunkOffsetX = Chunk.CHUNK_SIZE * (2 * i);
                 int chunkOffsetZ = Chunk.CHUNK_SIZE * (2 * j);
-                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed));
+                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed, terrainFlag));
             }
         }
     }
