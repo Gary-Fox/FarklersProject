@@ -4,7 +4,7 @@
 * class: CS 4450.01 - Computer Graphics
 *
 * assignment: Check Point 2
-* date last modified: 11/29/2026
+* date last modified: 11/5/2026
 *
 * purpose: Builds a Chunk object out of Blocks by inserting the geometry data into the GLBuffer,
 * including position and color. 
