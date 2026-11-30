@@ -492,6 +492,77 @@ public class Chunk {
         }
     }
     
+    // Method: collidesWithBox
+    // Purpose: AABB collision test against the chunk's uniform grid.
+    // Broad phase: only the grid cells the box overlaps are checked.
+    // Narrow phase: a solid cell there means the x, y, and z intervals all overlap.
+    public boolean collidesWithBox(float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
+        int yOffset = (int) (CHUNK_SIZE * 0.8);
+        
+        // Convert the box's corners to the range of grid cells it touches
+        int x0 = (int) Math.floor((minX - StartX + 1) / CUBE_LENGTH);
+        int x1 = (int) Math.floor((maxX - StartX + 1) / CUBE_LENGTH);
+        int y0 = (int) Math.floor((minY - yOffset + 1) / CUBE_LENGTH);
+        int y1 = (int) Math.floor((maxY - yOffset + 1) / CUBE_LENGTH);
+        int z0 = (int) Math.floor((minZ - StartZ + CUBE_LENGTH) / CUBE_LENGTH);
+        int z1 = (int) Math.floor((maxZ - StartZ + CUBE_LENGTH) / CUBE_LENGTH);
+        
+        // Clamp to the chunk; outside counts as air
+        x0 = Math.max(0, x0);
+        x1 = Math.min(CHUNK_SIZE - 1, x1);
+        y0 = Math.max(0, y0);
+        y1 = Math.min(CHUNK_SIZE - 1, y1);
+        z0 = Math.max(0, z0);
+        z1 = Math.min(CHUNK_SIZE - 1, z1);
+        
+        for (int x = x0; x <= x1; x++) {
+            for (int y = y0; y <= y1; y++) {
+                for (int z = z0; z <= z1; z++) {
+                    Block b = Blocks[x][y][z];
+                    
+                    if (b != null && b.getID() != Block.BlockType.BlockType_Water.GetID()) {
+                        return true;    // water isn't solid
+                    }
+                }
+            }
+        }
+        
+        return false;
+    }
+    
+    // Method: getStartX 
+    // Method: getStartZ
+    // Purpose: lets the camera find which chunk a grid cell belongs to
+    public int getStartX() {
+        return StartX;
+    }
+    
+    public int getStartZ() {
+        return StartZ;
+    }
+    
+    // Method: getBlock
+    // Purpose: returns the block at local grid coordinates (null = air or out of range)
+    public Block getBlock(int x, int y, int z) {
+        if (x < 0 || y < 0 || z < 0 || x >= CHUNK_SIZE || y >= CHUNK_SIZE || z >= CHUNK_SIZE) {
+            return null;
+        }
+        
+        return Blocks[x][y][z];
+    }
+    
+    // Method: setBlock
+    // Purpose: changes one block (null type = remove it) and rebuilds this chunk's mesh
+    public void setBlock(int x, int y, int z, Block.BlockType type) {
+        if (x < 0 || y < 0 || z < 0 || x >= CHUNK_SIZE || y >= CHUNK_SIZE || z >= CHUNK_SIZE) {
+            return;
+        }
+        
+        Blocks[x][y][z] = (type == null) ? null : new Block(type);
+        
+        rebuildMesh(StartX, StartY, StartZ);
+    }
+    
      //TO DO
     // Method: generateAlienTerrain
     // Purpose: fills Blocks with a layered heightmap from two simplex noises,
@@ -574,7 +645,6 @@ public class Chunk {
         glDeleteBuffers(VBOTextureHandle);
     }
 
-    
     public Chunk(int startX, int startY, int startZ, int seed, int terrainFlag) 
     {
 
