@@ -215,281 +215,37 @@ public class Chunk {
     public static float[] createTexCube(float x, float y, Block block) {
         float offset = (1024f/16)/1024f;
         
-        // TODO: we need cases for every block we want to texture
+
+        //AutoTextureOffset order: TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT
         switch (block.getID()) {
             // Sand - tile (2,1)
             case 1:
-                return new float[] {
-                    // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*3, y + offset*2,
-                    x + offset*2, y + offset*2,
-                    x + offset*2, y + offset*1,
-                    x + offset*3, y + offset*1,
-                    // TOP!
-                    x + offset*3, y + offset*2,
-                    x + offset*2, y + offset*2,
-                    x + offset*2, y + offset*1,
-                    x + offset*3, y + offset*1,
-                    // FRONT QUAD
-                    x + offset*2, y + offset*1,
-                    x + offset*3, y + offset*1,
-                    x + offset*3, y + offset*2,
-                    x + offset*2, y + offset*2,
-                    // BACK QUAD
-                    x + offset*3, y + offset*2,
-                    x + offset*2, y + offset*2,
-                    x + offset*2, y + offset*1,
-                    x + offset*3, y + offset*1,
-                    // LEFT QUAD
-                    x + offset*2, y + offset*1,
-                    x + offset*3, y + offset*1,
-                    x + offset*3, y + offset*2,
-                    x + offset*2, y + offset*2,
-                    // RIGHT QUAD
-                    x + offset*2, y + offset*1,
-                    x + offset*3, y + offset*1,
-                    x + offset*3, y + offset*2,
-                    x + offset*2, y + offset*2};
+                return autoTextureOffset(x,y,offset, 2, 1);
             // Water - tile (15, 12)
             case 2:
-                return new float[] {
-                    // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*16, y + offset*13,
-                    x + offset*15, y + offset*13,
-                    x + offset*15, y + offset*12,
-                    x + offset*16, y + offset*12,
-                    // TOP!
-                    x + offset*16, y + offset*13,
-                    x + offset*15, y + offset*13,
-                    x + offset*15, y + offset*12,
-                    x + offset*16, y + offset*12,
-                    // FRONT QUAD
-                    x + offset*15, y + offset*12,
-                    x + offset*16, y + offset*12,
-                    x + offset*16, y + offset*13,
-                    x + offset*15, y + offset*13,
-                    // BACK QUAD
-                    x + offset*16, y + offset*13,
-                    x + offset*15, y + offset*13,
-                    x + offset*15, y + offset*12,
-                    x + offset*16, y + offset*12,
-                    // LEFT QUAD
-                    x + offset*15, y + offset*12,
-                    x + offset*16, y + offset*12,
-                    x + offset*16, y + offset*13,
-                    x + offset*15, y + offset*13,
-                    // RIGHT QUAD
-                    x + offset*15, y + offset*12,
-                    x + offset*16, y + offset*12,
-                    x + offset*16, y + offset*13,
-                    x + offset*15, y + offset*13};
+                return autoTextureOffset(x,y,offset, 15,12);
             // Dirt - tile (2, 0)
             case 3:
-                return new float[] {
-                    // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*3, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    x + offset*2, y + offset*0,
-                    x + offset*3, y + offset*0,
-                    // TOP!
-                    x + offset*3, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    x + offset*2, y + offset*0,
-                    x + offset*3, y + offset*0,
-                    // FRONT QUAD
-                    x + offset*2, y + offset*0,
-                    x + offset*3, y + offset*0,
-                    x + offset*3, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    // BACK QUAD
-                    x + offset*3, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    x + offset*2, y + offset*0,
-                    x + offset*3, y + offset*0,
-                    // LEFT QUAD
-                    x + offset*2, y + offset*0,
-                    x + offset*3, y + offset*0,
-                    x + offset*3, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    // RIGHT QUAD
-                    x + offset*2, y + offset*0,
-                    x + offset*3, y + offset*0,
-                    x + offset*3, y + offset*1,
-                    x + offset*2, y + offset*1};
+                return autoTextureOffset(x,y,offset, 2,0);
             // Stone - (tile 1,0)
             case 4:
-                return new float[] {
-                    // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*2, y + offset*1,
-                    x + offset*1, y + offset*1,
-                    x + offset*1, y + offset*0,
-                    x + offset*2, y + offset*0,
-                    // TOP!
-                    x + offset*2, y + offset*1,
-                    x + offset*1, y + offset*1,
-                    x + offset*1, y + offset*0,
-                    x + offset*2, y + offset*0,
-                    // FRONT QUAD
-                    x + offset*1, y + offset*0,
-                    x + offset*2, y + offset*0,
-                    x + offset*2, y + offset*1,
-                    x + offset*1, y + offset*1,
-                    // BACK QUAD
-                    x + offset*2, y + offset*1,
-                    x + offset*1, y + offset*1,
-                    x + offset*1, y + offset*0,
-                    x + offset*2, y + offset*0,
-                    // LEFT QUAD
-                    x + offset*1, y + offset*0,
-                    x + offset*2, y + offset*0,
-                    x + offset*2, y + offset*1,
-                    x + offset*1, y + offset*1,
-                    // RIGHT QUAD
-                    x + offset*1, y + offset*0,
-                    x + offset*2, y + offset*0,
-                    x + offset*2, y + offset*1,
-                    x + offset*1, y + offset*1};
+                return autoTextureOffset(x,y,offset, 1,0);
             // Bedrock - tile (1,1)
             case 5:
-                return new float[] {
-                    // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*2, y + offset*2,
-                    x + offset*1, y + offset*2,
-                    x + offset*1, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    // TOP!
-                    x + offset*2, y + offset*2,
-                    x + offset*1, y + offset*2,
-                    x + offset*1, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    // FRONT QUAD
-                    x + offset*1, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    x + offset*2, y + offset*2,
-                    x + offset*1, y + offset*2,
-                    // BACK QUAD
-                    x + offset*2, y + offset*2,
-                    x + offset*1, y + offset*2,
-                    x + offset*1, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    // LEFT QUAD
-                    x + offset*1, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    x + offset*2, y + offset*2,
-                    x + offset*1, y + offset*2,
-                    // RIGHT QUAD
-                    x + offset*1, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    x + offset*2, y + offset*2,
-                    x + offset*1, y + offset*2};
+                return autoTextureOffset(x,y,offset, 1,1);
             //Deepstone (4, 13)
             case 6:
-                return new float[]
-                {
-                     // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*5, y + offset*14,
-                    x + offset*4, y + offset*14,
-                    x + offset*4, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    // TOP!
-                    x + offset*5, y + offset*14,
-                    x + offset*4, y + offset*14,
-                    x + offset*4, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    // FRONT QUAD
-                    x + offset*4, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    x + offset*5, y + offset*14,
-                    x + offset*4, y + offset*14,
-                    // BACK QUAD
-                    x + offset*5, y + offset*14,
-                    x + offset*4, y + offset*14,
-                    x + offset*4, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    // LEFT QUAD
-                    x + offset*4, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    x + offset*5, y + offset*14,
-                    x + offset*4, y + offset*14,
-                    // RIGHT QUAD
-                    x + offset*4, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    x + offset*5, y + offset*14,
-                    x + offset*4, y + offset*14
-                };
+                return autoTextureOffset(x,y,offset,4,13);
             //Flurp (5, 12)
             case 7:
-                return new float[]
-                {
-                     // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*6, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    x + offset*5, y + offset*12,
-                    x + offset*6, y + offset*12,
-                    // TOP!
-                    x + offset*6, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    x + offset*5, y + offset*12,
-                    x + offset*6, y + offset*12,
-                    // FRONT QUAD
-                    x + offset*5, y + offset*12,
-                    x + offset*6, y + offset*12,
-                    x + offset*6, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    // BACK QUAD
-                    x + offset*6, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    x + offset*5, y + offset*12,
-                    x + offset*6, y + offset*12,
-                    // LEFT QUAD
-                    x + offset*5, y + offset*12,
-                    x + offset*6, y + offset*12,
-                    x + offset*6, y + offset*13,
-                    x + offset*5, y + offset*13,
-                    // RIGHT QUAD
-                    x + offset*5, y + offset*12,
-                    x + offset*6, y + offset*12,
-                    x + offset*6, y + offset*13,
-                    x + offset*5, y + offset*13
-                };
+                return autoTextureOffset(x,y,offset, 5,12);
             //Oxygen Ore (4, 12)
             case 8:
-                return new float[]
-                {
-                     // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*5, y + offset*13,
-                    x + offset*4, y + offset*13,
-                    x + offset*4, y + offset*12,
-                    x + offset*5, y + offset*12,
-                    // TOP!
-                    x + offset*5, y + offset*13,
-                    x + offset*4, y + offset*13,
-                    x + offset*4, y + offset*12,
-                    x + offset*5, y + offset*12,
-                    // FRONT QUAD
-                    x + offset*4, y + offset*12,
-                    x + offset*5, y + offset*12,
-                    x + offset*5, y + offset*13,
-                    x + offset*4, y + offset*13,
-                    // BACK QUAD
-                    x + offset*5, y + offset*13,
-                    x + offset*4, y + offset*13,
-                    x + offset*4, y + offset*12,
-                    x + offset*5, y + offset*12,
-                    // LEFT QUAD
-                    x + offset*4, y + offset*12,
-                    x + offset*5, y + offset*12,
-                    x + offset*5, y + offset*13,
-                    x + offset*4, y + offset*13,
-                    // RIGHT QUAD
-                    x + offset*4, y + offset*12,
-                    x + offset*5, y + offset*12,
-                    x + offset*5, y + offset*13,
-                    x + offset*4, y + offset*13
-                };
+                return autoTextureOffset(x,y,offset, 4,12);
             //Skull front(9, 12) sides/Bottom(7, 12) top(8, 12)
             // I was gonna use the pumpkin face at (6, 12), but I liked the three dots better
             case 9:
+                //AutoTextureOffset order: TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT
                 return new float[]
                 {
                     // TOP!
@@ -528,111 +284,20 @@ public class Chunk {
                 };                
             //SpongeFungus (6, 13)
             case 10:
-                return new float[]
-                {
-                     // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*7, y + offset*14,
-                    x + offset*6, y + offset*14,
-                    x + offset*6, y + offset*13,
-                    x + offset*7, y + offset*13,
-                    // TOP!
-                    x + offset*7, y + offset*14,
-                    x + offset*6, y + offset*14,
-                    x + offset*6, y + offset*13,
-                    x + offset*7, y + offset*13,
-                    // FRONT QUAD
-                    x + offset*6, y + offset*13,
-                    x + offset*7, y + offset*13,
-                    x + offset*7, y + offset*14,
-                    x + offset*6, y + offset*14,
-                    // BACK QUAD
-                    x + offset*7, y + offset*14,
-                    x + offset*6, y + offset*14,
-                    x + offset*6, y + offset*13,
-                    x + offset*7, y + offset*13,
-                    // LEFT QUAD
-                    x + offset*6, y + offset*13,
-                    x + offset*7, y + offset*13,
-                    x + offset*7, y + offset*14,
-                    x + offset*6, y + offset*14,
-                    // RIGHT QUAD
-                    x + offset*6, y + offset*13,
-                    x + offset*7, y + offset*13,
-                    x + offset*7, y + offset*14,
-                    x + offset*6, y + offset*14
-                };                
+                return autoTextureOffset(x,y,offset, 6,13);                
             //AlienStone (5, 13)
             case 11:
-                return new float[]
-                {
-                     // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*6, y + offset*14,
-                    x + offset*5, y + offset*14,
-                    x + offset*5, y + offset*13,
-                    x + offset*6, y + offset*13,
-                    // TOP!
-                    x + offset*6, y + offset*14,
-                    x + offset*5, y + offset*14,
-                    x + offset*5, y + offset*13,
-                    x + offset*6, y + offset*13,
-                    // FRONT QUAD
-                    x + offset*5, y + offset*13,
-                    x + offset*6, y + offset*13,
-                    x + offset*6, y + offset*14,
-                    x + offset*5, y + offset*14,
-                    // BACK QUAD
-                    x + offset*6, y + offset*14,
-                    x + offset*5, y + offset*14,
-                    x + offset*5, y + offset*13,
-                    x + offset*6, y + offset*13,
-                    // LEFT QUAD
-                    x + offset*5, y + offset*13,
-                    x + offset*6, y + offset*13,
-                    x + offset*6, y + offset*14,
-                    x + offset*5, y + offset*14,
-                    // RIGHT QUAD
-                    x + offset*5, y + offset*13,
-                    x + offset*6, y + offset*13,
-                    x + offset*6, y + offset*14,
-                    x + offset*5, y + offset*14
-                };            
+                return autoTextureOffset(x,y,offset, 5,13);            
             //MrFarkle (8, 13)
             case 12:
-                return new float[]
-                {
-                     // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*9, y + offset*14,
-                    x + offset*8, y + offset*14,
-                    x + offset*8, y + offset*13,
-                    x + offset*9, y + offset*13,
-                    // TOP!
-                    x + offset*9, y + offset*14,
-                    x + offset*8, y + offset*14,
-                    x + offset*8, y + offset*13,
-                    x + offset*9, y + offset*13,
-                    // FRONT QUAD
-                    x + offset*8, y + offset*13,
-                    x + offset*9, y + offset*13,
-                    x + offset*9, y + offset*14,
-                    x + offset*8, y + offset*14,
-                    // BACK QUAD
-                    x + offset*9, y + offset*14,
-                    x + offset*8, y + offset*14,
-                    x + offset*8, y + offset*13,
-                    x + offset*9, y + offset*13,
-                    // LEFT QUAD
-                    x + offset*8, y + offset*13,
-                    x + offset*9, y + offset*13,
-                    x + offset*9, y + offset*14,
-                    x + offset*8, y + offset*14,
-                    // RIGHT QUAD
-                    x + offset*8, y + offset*13,
-                    x + offset*9, y + offset*13,
-                    x + offset*9, y + offset*14,
-                    x + offset*8, y + offset*14
-                };
+                return autoTextureOffset(x,y,offset, 8,13);
+            //AlienStone peaks top(2, 4) The rest is (5, 13)
+            // TODO: Add sides like grassblocks/snowblocks etc
+            case 13: 
+                return new float[]{};
             //debug Sides(7, 13)  Top and bottom (7, 14)
-            case 13:
+            case 14:
+                //AutoTextureOffset order: TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT
                 return new float[]
                 {
                      // BOTTOM QUAD(DOWN=+Y)
@@ -665,12 +330,13 @@ public class Chunk {
                     x + offset*8, y + offset*13,
                     x + offset*8, y + offset*14,
                     x + offset*7, y + offset*14
-                };
+                }; 
             // Grass - top (2,9), bottom dirt (2,0), sides (3,0)
-            // Also used for Debug (6) and any unknown ID
+            // Also any unknown ID
             case 0:
             // TODO: better default case
-            default: 
+            default:
+                //AutoTextureOffset order: TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT
                 return new float[] {
                     // TOP (first face drawn by createCube) - grass top
                     x + offset*3, y + offset*10,
@@ -901,12 +567,12 @@ public class Chunk {
                         } 
                         else
                         {
-                            chance = r.nextInt() % 100;
+                            chance = r.nextInt() % 1000;
                             if(chance == 0)
                             {
                                 type = Block.BlockType.BlockType_MrFarkle;
                             }
-                            else if (chance == 1 || chance == 2)
+                            else if (chance > 950)
                             {
                                 type = Block.BlockType.BlockType_Skull;
                             }
@@ -944,6 +610,88 @@ public class Chunk {
         glDeleteBuffers(VBOVertexHandle);
         glDeleteBuffers(VBOColorHandle);
         glDeleteBuffers(VBOTextureHandle);
+    }
+    
+    private static float[] autoTextureOffset(float x, float y, float offset, int posX, int posY)
+    {
+        int offX = posX + 1;
+        int offY = posY + 1;
+        var returnArray = new float[]{
+                     // BOTTOM QUAD(DOWN=+Y)
+                    x + offset*offX, y + offset*offY,
+                    x + offset*posX, y + offset*offY,
+                    x + offset*posX, y + offset*posY,
+                    x + offset*offX, y + offset*posY,
+                    // TOP!
+                    x + offset*offX, y + offset*offY,
+                    x + offset*posX, y + offset*offY,
+                    x + offset*posX, y + offset*posY,
+                    x + offset*offX, y + offset*posY,
+                    // FRONT QUAD
+                    x + offset*posX, y + offset*posY,
+                    x + offset*offX, y + offset*posY,
+                    x + offset*offX, y + offset*offY,
+                    x + offset*posX, y + offset*offY,
+                    // BACK QUAD
+                    x + offset*offX, y + offset*offY,
+                    x + offset*posX, y + offset*offY,
+                    x + offset*posX, y + offset*posY,
+                    x + offset*offX, y + offset*posY,
+                    // LEFT QUAD
+                    x + offset*posX, y + offset*posY,
+                    x + offset*offX, y + offset*posY,
+                    x + offset*offX, y + offset*offY,
+                    x + offset*posX, y + offset*offY,
+                    // RIGHT QUAD
+                    x + offset*posX, y + offset*posY,
+                    x + offset*offX, y + offset*posY,
+                    x + offset*offX, y + offset*offY,
+                    x + offset*posX, y + offset*offY
+        };
+        return returnArray;
+    }
+    private static float[] autoTextureOffset(float x, float y, float offset, int posX1, int posY1, int posX2, int posY2,
+            int posX3, int posY3, int posX4, int posY4, int posX5, int posY5, int posX6, int posY6)
+    {
+        
+        var returnArray = new float[]
+        {
+            
+            // TOP!
+            x + offset*(posX1+1), y + offset*(posY1+1),
+            x + offset*(posX1), y + offset*(posY1+1),
+            x + offset*(posX1), y + offset*posY1,
+            x + offset*(posX1+1), y + offset*posY1,
+
+             // BOTTOM QUAD(DOWN=+Y)
+             x + offset*(posX2+1), y + offset*(posY2+1),
+            x + offset*posX2, y + offset*(posY2+1),
+            x + offset*posX2, y + offset*posY2,
+            x + offset*(posX2+1), y + offset*posY2,
+
+            // FRONT QUAD
+            x + offset*posX3, y + offset*posY3,
+            x + offset*(posX3+1), y + offset*posY3,
+            x + offset*(posX3+1), y + offset*(posY3+1),
+            x + offset*posX3, y + offset*(posY3+1),
+
+            // BACK QUAD
+            x + offset*(posX4+1), y + offset*(posY4+1),
+            x + offset*posX4, y + offset*(posY4+1),
+            x + offset*posX4, y + offset*posY4,
+            x + offset*(posX4+1), y + offset*posY4,
+            // LEFT QUAD
+            x + offset*posX5, y + offset*posY5,
+            x + offset*(posX5+1), y + offset*posY5,
+            x + offset*(posX5+1), y + offset*(posY5+1),
+            x + offset*posX5, y + offset*(posY5+1),
+            // RIGHT QUAD
+            x + offset*posX6, y + offset*posY6,
+            x + offset*(posX6+1), y + offset*posY6,
+            x + offset*(posX6+1), y + offset*(posY6+1),
+            x + offset*posX6, y + offset*(posY6+1)
+        };
+        return returnArray;
     }
 
     public Chunk(int startX, int startY, int startZ, int seed, int terrainFlag) 

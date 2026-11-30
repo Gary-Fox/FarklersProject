@@ -22,7 +22,7 @@ public class Block {
     private boolean isActive;
     private BlockType Type;
     private float x, y, z;
-    private static final int numOfBlockTypes = 14;
+    //private static final int numOfBlockTypes = 15;
     
     public enum BlockType {
         BlockType_Grass(0),
@@ -39,7 +39,8 @@ public class Block {
         BlockType_SpongeFungus(10),
         BlockType_AlienStone(11),
         BlockType_MrFarkle(12),
-        BlockType_Debug(13);
+        BlockType_AlienStonePeak(13),
+        BlockType_Debug(14);
         
         private int BlockID;
         
