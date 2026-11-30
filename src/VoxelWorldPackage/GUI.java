@@ -19,12 +19,14 @@
 package VoxelWorldPackage;
 
 import java.util.ArrayList;
-import org.lwjgl.opengl.Display;
 import static org.lwjgl.opengl.GL11.*;
 import java.time.Instant;
 import org.lwjgl.input.Mouse;
 
 public class GUI {
+    public static final float VIRTUAL_WIDTH = 1920.0f;
+    public static final float VIRTUAL_HEIGHT = 1080.0f;
+
     private boolean buildComplete = false;
     private Button saveBtn;
     private Button loadBtn;
@@ -34,13 +36,11 @@ public class GUI {
     private UIElement saveFilesContainer;
     
     private int savedSeed; 
-    private int saveSlotCount = 0;
     private LoadAction load;
     private SaveAction save;
     private SelectAction selectSlot;
     
     private SaveFileSlot selectedSaveFileSlot;
-    
     private FPCameraController worldReference;
 
     public GUI(FPCameraController f) {
@@ -57,87 +57,103 @@ public class GUI {
     }
 
     public void buildGUI() { 
-        float[] text  = { 1.0f, 0.0f, 0.0f, 0.0f};
-        
-        titleText = new UIElement(((float)Display.getWidth() / 2.0f) - 800.0f, (float)Display.getHeight() - 1100.0f, 1600.0f, 300.0f, "Settings", 50, text);
-        
+        float[] text    = { 1.0f, 1.0f, 1.0f, 1.0f };  // White text (alpha 1.0f)
         float[] normal  = { 0.2f, 0.2f, 0.2f, 1.0f };  // Dark gray
         float[] hover   = { 0.35f, 0.35f, 0.35f, 1.0f }; // Lighter gray
         float[] pressed = { 0.1f, 0.5f, 0.8f, 1.0f };  // Blue highlight
+        float[] clear = { 0.0f, 0.0f, 0.0f, 0.0f };
   
         int[] p = {savedSeed};
+
+        float titleW = 800.0f;
+        float titleH = 120.0f;
+        titleText = new UIElement(
+            (VIRTUAL_WIDTH - titleW) / 2.0f, 
+            VIRTUAL_HEIGHT * 0.08f, 
+            titleW, 
+            titleH, 
+            "Settings", 40, clear
+        );
         
-        saveFilesContainer = new UIElement(200.0f, ((float)Display.getHeight() / 2.0f) - 100.0f, 
-                (float)Display.getWidth() - 400.0f, (float)Display.getHeight() - 500.0f, "", 1, normal);
+        float containerW = VIRTUAL_WIDTH * 0.75f;
+        float containerH = VIRTUAL_HEIGHT * 0.50f;
+        float containerX = (VIRTUAL_WIDTH - containerW) / 2.0f;
+        float containerY = VIRTUAL_HEIGHT * 0.24f;
+        saveFilesContainer = new UIElement(containerX, containerY, containerW, containerH, "", 1, normal);
         
         load = new LoadAction(this);
         save = new SaveAction(this);
 
-        saveBtn = new Button((float)Display.getWidth() / 2.0f - 450.0f, (float)Display.getHeight() / 4.0f, 
-                400.0f, 100.0f, "Save", 18, normal, hover, pressed, save, p);
-        loadBtn = new Button((450.0f + (float)Display.getWidth() / 2.0f) - 425.0f, (float)Display.getHeight() / 4.0f, 
-                400.0f, 100.0f, "Load", 18, normal, hover, pressed, load, p);
+        float btnW = 360.0f;
+        float btnH = 90.0f;
+        float btnY = VIRTUAL_HEIGHT * 0.78f;
+        float btnSpacing = 60.0f;
+
+        saveBtn = new Button(
+            (VIRTUAL_WIDTH / 2.0f) - btnW - (btnSpacing / 2.0f), 
+            btnY, btnW, btnH, "Save", 18, normal, hover, pressed, save, p
+        );
+        loadBtn = new Button(
+            (VIRTUAL_WIDTH / 2.0f) + (btnSpacing / 2.0f), 
+            btnY, btnW, btnH, "Load", 18, normal, hover, pressed, load, p
+        );
     
         setBuildComplete(true);
     }
     
     public void addSaveFileSlot(int id, int seed, Instant timestamp) { 
-        float[] normal   = { 0.35f, 0.35f, 0.35f, 1.0f }; // Lighter gray
-        float[] hover   = { 0.65f, 0.65f, 0.65f, 1.0f }; // Lighter gray
-        float[] pressed = { 0.1f, 0.5f, 0.8f, 1.0f };  // Blue highlight
+        float[] normal  = { 0.35f, 0.35f, 0.35f, 1.0f };
+        float[] hover   = { 0.65f, 0.65f, 0.65f, 1.0f };
+        float[] pressed = { 0.1f, 0.5f, 0.8f, 1.0f };
         
-        float slotWidth = (saveFilesContainer.width / 2.0f) - 20.0f;
-        float slotHeight = (saveFilesContainer.height / 4.0f) - 10.0f;
-        float xVal = 0.0f;
-        float yVal = 0.0f;
+        float padding = 15.0f;
+        float slotWidth = (saveFilesContainer.width / 2.0f) - (padding * 1.5f);
+        float slotHeight = (saveFilesContainer.height / 4.0f) - (padding * 1.25f);
         
-        if (saveFiles.size() >= 0 && saveFiles.size() <= 3) {
-            xVal = saveFilesContainer.x + 10.0f;
-            yVal = (saveFilesContainer.y + 5.0f) + ((saveFiles.size()) * (slotHeight + 10.0f));
-        } else if (saveFiles.size() >= 4 && saveFiles.size() <= 7) {
-            xVal = saveFilesContainer.x + slotWidth + 20.f;
-            yVal = (saveFilesContainer.y + 5.0f) + (((saveFiles.size() - 4)) * (slotHeight + 10.0f));
-        } else {
-            return;
-        }
+        int index = saveFiles.size();
+        if (index >= 8) return;
+
+        int col = index / 4;
+        int row = index % 4; 
+
+        float xVal = saveFilesContainer.x + padding + (col * (slotWidth + padding));
+        float yVal = saveFilesContainer.y + padding + (row * (slotHeight + padding));
         
-        SaveFileSlot saveFileSlot = new SaveFileSlot(xVal, yVal, slotWidth, slotHeight, 18, normal, hover, pressed, selectSlot, id, seed, timestamp);
+        SaveFileSlot saveFileSlot = new SaveFileSlot(
+            xVal, yVal, slotWidth, slotHeight, 18, normal, hover, pressed, selectSlot, id, seed, timestamp
+        );
         saveFiles.add(saveFileSlot);
     }
 
     public void renderGUI() {
         if (!buildComplete) return;
         
-        // Save 3D Projection Matrix & switch to 2D Top-Left Ortho
         glMatrixMode(GL_PROJECTION);
         glPushMatrix();
         glLoadIdentity();
-        glOrtho(0, Display.getWidth(), Display.getHeight(), 0, -1, 1);
+        glOrtho(0, VIRTUAL_WIDTH, VIRTUAL_HEIGHT, 0, -1, 1);
 
-        // Save 3D ModelView Matrix
         glMatrixMode(GL_MODELVIEW);
         glPushMatrix();
         glLoadIdentity();
 
-        // Disable 3D states so flat colors draw cleanly
         glDisable(GL_DEPTH_TEST);
         glDisable(GL_LIGHTING);
         glDisable(GL_TEXTURE_2D);
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         
-        glColor4f(0.0f, 0.0f, 0.0f, 0.5f); // Semi-transparent black (use 1.0f alpha for solid)
+        glColor4f(0.0f, 0.0f, 0.0f, 0.5f);
         glBegin(GL_QUADS);
-            glVertex2f(0.0f, 0.0f);                                   // Top-Left
-            glVertex2f(0.0f, (float) Display.getHeight());            // Bottom-Left
-            glVertex2f((float) Display.getWidth(), (float) Display.getHeight()); // Bottom-Right
-            glVertex2f((float) Display.getWidth(), 0.0f);             // Top-Right
+            glVertex2f(0.0f, 0.0f);
+            glVertex2f(0.0f, VIRTUAL_HEIGHT);
+            glVertex2f(VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
+            glVertex2f(VIRTUAL_WIDTH, 0.0f);
         glEnd();
 
         saveFilesContainer.render();
         titleText.render();
         
-        // Update and Draw Button
         saveBtn.update();
         saveBtn.render();
         loadBtn.update();
@@ -147,7 +163,6 @@ public class GUI {
             s.render();
         }
 
-        // Restore 3D states and matrices
         glDisable(GL_BLEND);
         glEnable(GL_TEXTURE_2D);
         glEnable(GL_LIGHTING);
@@ -177,8 +192,7 @@ public class GUI {
     
     public void setSelectedSaveFileSlot(SaveFileSlot s) {
         selectedSaveFileSlot = s;  
-        
-        for (SaveFileSlot save : saveFiles){
+        for (SaveFileSlot save : saveFiles) {
             if (!save.equals(s)) {
                 save.deselect();
             }
@@ -187,8 +201,8 @@ public class GUI {
     
     public void loadSelectedSeed() {
         if (selectedSaveFileSlot == null) return;
-            worldReference.updateSeed(selectedSaveFileSlot.getSeed());
-            destroyGUI();
-            Mouse.setGrabbed(true);
+        worldReference.updateSeed(selectedSaveFileSlot.getSeed());
+        destroyGUI();
+        Mouse.setGrabbed(true);
     }
 }
