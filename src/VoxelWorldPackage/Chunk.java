@@ -44,6 +44,7 @@ public class Chunk {
     private static final int SEA_LEVEL = CHUNK_SIZE / 3;
     private static final int SEED = 1234;   // fixed seed = same world every run
     private int blockCount = 0; // number of blocks actually drawn
+    private Random r = new Random();
     
 
     // Method: render
@@ -565,48 +566,105 @@ public class Chunk {
                 return new float[]
                 {
                      // BOTTOM QUAD(DOWN=+Y)
-
+                    x + offset*6, y + offset*14,
+                    x + offset*5, y + offset*14,
+                    x + offset*5, y + offset*13,
+                    x + offset*6, y + offset*13,
                     // TOP!
-
+                    x + offset*6, y + offset*14,
+                    x + offset*5, y + offset*14,
+                    x + offset*5, y + offset*13,
+                    x + offset*6, y + offset*13,
                     // FRONT QUAD
-
+                    x + offset*5, y + offset*13,
+                    x + offset*6, y + offset*13,
+                    x + offset*6, y + offset*14,
+                    x + offset*5, y + offset*14,
                     // BACK QUAD
-
+                    x + offset*6, y + offset*14,
+                    x + offset*5, y + offset*14,
+                    x + offset*5, y + offset*13,
+                    x + offset*6, y + offset*13,
                     // LEFT QUAD
-
+                    x + offset*5, y + offset*13,
+                    x + offset*6, y + offset*13,
+                    x + offset*6, y + offset*14,
+                    x + offset*5, y + offset*14,
                     // RIGHT QUAD
+                    x + offset*5, y + offset*13,
+                    x + offset*6, y + offset*13,
+                    x + offset*6, y + offset*14,
+                    x + offset*5, y + offset*14
                 };            
             //MrFarkle (8, 13)
             case 12:
                 return new float[]
                 {
                      // BOTTOM QUAD(DOWN=+Y)
-
+                    x + offset*9, y + offset*14,
+                    x + offset*8, y + offset*14,
+                    x + offset*8, y + offset*13,
+                    x + offset*9, y + offset*13,
                     // TOP!
-
+                    x + offset*9, y + offset*14,
+                    x + offset*8, y + offset*14,
+                    x + offset*8, y + offset*13,
+                    x + offset*9, y + offset*13,
                     // FRONT QUAD
-
+                    x + offset*8, y + offset*13,
+                    x + offset*9, y + offset*13,
+                    x + offset*9, y + offset*14,
+                    x + offset*8, y + offset*14,
                     // BACK QUAD
-
+                    x + offset*9, y + offset*14,
+                    x + offset*8, y + offset*14,
+                    x + offset*8, y + offset*13,
+                    x + offset*9, y + offset*13,
                     // LEFT QUAD
-
+                    x + offset*8, y + offset*13,
+                    x + offset*9, y + offset*13,
+                    x + offset*9, y + offset*14,
+                    x + offset*8, y + offset*14,
                     // RIGHT QUAD
+                    x + offset*8, y + offset*13,
+                    x + offset*9, y + offset*13,
+                    x + offset*9, y + offset*14,
+                    x + offset*8, y + offset*14
                 };
             //debug Sides(7, 13)  Top and bottom (7, 14)
             case 13:
                 return new float[]
                 {
                      // BOTTOM QUAD(DOWN=+Y)
-
+                    x + offset*8, y + offset*15,
+                    x + offset*7, y + offset*15,
+                    x + offset*7, y + offset*14,
+                    x + offset*8, y + offset*14,
                     // TOP!
-
+                    x + offset*8, y + offset*15,
+                    x + offset*7, y + offset*15,
+                    x + offset*7, y + offset*14,
+                    x + offset*8, y + offset*14,
                     // FRONT QUAD
-
+                    x + offset*7, y + offset*13,
+                    x + offset*8, y + offset*13,
+                    x + offset*8, y + offset*14,
+                    x + offset*7, y + offset*14,
                     // BACK QUAD
-
+                    x + offset*8, y + offset*14,
+                    x + offset*7, y + offset*14,
+                    x + offset*7, y + offset*13,
+                    x + offset*8, y + offset*13,
                     // LEFT QUAD
-
+                    x + offset*7, y + offset*13,
+                    x + offset*8, y + offset*13,
+                    x + offset*8, y + offset*14,
+                    x + offset*7, y + offset*14,
                     // RIGHT QUAD
+                    x + offset*7, y + offset*13,
+                    x + offset*8, y + offset*13,
+                    x + offset*8, y + offset*14,
+                    x + offset*7, y + offset*14
                 };
             // Grass - top (2,9), bottom dirt (2,0), sides (3,0)
             // Also used for Debug (6) and any unknown ID
@@ -719,7 +777,7 @@ public class Chunk {
         //SimplexNoise pillars = new SimplexNoise(65, 0.65, seed + 2);
 
         Blocks = new Block[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
-
+        int chance = 0;
         for (int x = 0; x < CHUNK_SIZE; x++) 
         {
             for (int z = 0; z < CHUNK_SIZE; z++) 
@@ -749,9 +807,18 @@ public class Chunk {
                     if (y == 0) {
                         type = Block.BlockType.BlockType_Bedrock;
                     } else if (y < height - 3) {
-                        type = Block.BlockType.BlockType_OxygenOre;
-                    } else if (y < height) {
-                        type = Block.BlockType.BlockType_Stone;
+                        type = Block.BlockType.BlockType_DeepStone;
+                    } else if (y < height) 
+                    {
+                        chance = r.nextInt() % 15;
+                        if(chance == 0)
+                        {
+                            type = Block.BlockType.BlockType_OxygenOre;
+                        }
+                        else
+                        {
+                            type = Block.BlockType.BlockType_AlienStone;
+                        }
                     } else if (y == height) {
                         type = (height <= SEA_LEVEL + 1) 
                                 ? Block.BlockType.BlockType_SpongeFungus     // beaches
