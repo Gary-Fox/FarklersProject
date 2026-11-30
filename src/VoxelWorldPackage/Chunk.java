@@ -241,8 +241,9 @@ public class Chunk {
             case 11 -> autoTextureOffset(x,y,offset, 5,13);
             //MrFarkle (8, 13)
             case 12 -> autoTextureOffset(x,y,offset, 8,13);
-            //AlienStone peaks top(2, 4) The rest is (5, 13)
-            case 13 -> new float[]{};
+            //AlienStone peaks top(13, 5), sides (13, 6) bottom (5, 13)
+            //AutoTextureOffset order:               TOP,  BOTTOM, FRONT, BACK, LEFT, RIGHT    
+            case 13 -> autoTextureOffset(x,y,offset, 6,14, 5,13,   5,14,  5,14, 5,14, 5,14);
             //debug Sides(7, 13)  Top and bottom (7, 14)
             // Also any unknown ID
             //AutoTextureOffset order:               TOP,  BOTTOM, FRONT, BACK, LEFT, RIGHT    
@@ -454,7 +455,7 @@ public class Chunk {
                             }
                             else
                             {
-                                type = Block.BlockType.BlockType_AlienStone;
+                                type = Block.BlockType.BlockType_AlienStonePeak;
                             }
                         }
 
