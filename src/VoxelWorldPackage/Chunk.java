@@ -381,22 +381,172 @@ public class Chunk {
                     x + offset*2, y + offset*1,
                     x + offset*2, y + offset*2,
                     x + offset*1, y + offset*2};
-            //Deepstone ()
+            //Deepstone (4, 13)
             case 6:
-            //Flurp ()
+                return new float[]
+                {
+                     // BOTTOM QUAD(DOWN=+Y)
+                    x + offset*5, y + offset*14,
+                    x + offset*4, y + offset*14,
+                    x + offset*4, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    // TOP!
+                    x + offset*5, y + offset*14,
+                    x + offset*4, y + offset*14,
+                    x + offset*4, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    // FRONT QUAD
+                    x + offset*4, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    x + offset*5, y + offset*14,
+                    x + offset*4, y + offset*14,
+                    // BACK QUAD
+                    x + offset*5, y + offset*14,
+                    x + offset*4, y + offset*14,
+                    x + offset*4, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    // LEFT QUAD
+                    x + offset*4, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    x + offset*5, y + offset*14,
+                    x + offset*4, y + offset*14,
+                    // RIGHT QUAD
+                    x + offset*4, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    x + offset*5, y + offset*14,
+                    x + offset*4, y + offset*14
+                };
+            //Flurp (5, 12)
             case 7:
-            //Oxygen Ore
+                return new float[]
+                {
+                     // BOTTOM QUAD(DOWN=+Y)
+                    x + offset*6, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    x + offset*5, y + offset*12,
+                    x + offset*6, y + offset*12,
+                    // TOP!
+                    x + offset*6, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    x + offset*5, y + offset*12,
+                    x + offset*6, y + offset*12,
+                    // FRONT QUAD
+                    x + offset*5, y + offset*12,
+                    x + offset*6, y + offset*12,
+                    x + offset*6, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    // BACK QUAD
+                    x + offset*6, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    x + offset*5, y + offset*12,
+                    x + offset*6, y + offset*12,
+                    // LEFT QUAD
+                    x + offset*5, y + offset*12,
+                    x + offset*6, y + offset*12,
+                    x + offset*6, y + offset*13,
+                    x + offset*5, y + offset*13,
+                    // RIGHT QUAD
+                    x + offset*5, y + offset*12,
+                    x + offset*6, y + offset*12,
+                    x + offset*6, y + offset*13,
+                    x + offset*5, y + offset*13
+                };
+            //Oxygen Ore (4, 12)
             case 8:
-            //Skull
+                return new float[]
+                {
+                     // BOTTOM QUAD(DOWN=+Y)
+
+                    // TOP!
+
+                    // FRONT QUAD
+
+                    // BACK QUAD
+
+                    // LEFT QUAD
+
+                    // RIGHT QUAD
+                };
+            //Skull front(6, 12) sides(7, 12) top(8, 12) bottom(9, 12)
             case 9:
-            //SpongeFungus ()
+                return new float[]
+                {
+                     // BOTTOM QUAD(DOWN=+Y)
+
+                    // TOP!
+
+                    // FRONT QUAD
+
+                    // BACK QUAD
+
+                    // LEFT QUAD
+
+                    // RIGHT QUAD
+                };                
+            //SpongeFungus (6, 13)
             case 10:
-            //AlienStone ()
+                return new float[]
+                {
+                     // BOTTOM QUAD(DOWN=+Y)
+
+                    // TOP!
+
+                    // FRONT QUAD
+
+                    // BACK QUAD
+
+                    // LEFT QUAD
+
+                    // RIGHT QUAD
+                };                
+            //AlienStone (5, 13)
             case 11:
-            //MrFarkle ()
+                return new float[]
+                {
+                     // BOTTOM QUAD(DOWN=+Y)
+
+                    // TOP!
+
+                    // FRONT QUAD
+
+                    // BACK QUAD
+
+                    // LEFT QUAD
+
+                    // RIGHT QUAD
+                };            
+            //MrFarkle (8, 13)
             case 12:
-            //debug ()
+                return new float[]
+                {
+                     // BOTTOM QUAD(DOWN=+Y)
+
+                    // TOP!
+
+                    // FRONT QUAD
+
+                    // BACK QUAD
+
+                    // LEFT QUAD
+
+                    // RIGHT QUAD
+                };
+            //debug Sides(7, 13)  Top and bottom (7, 14)
             case 13:
+                return new float[]
+                {
+                     // BOTTOM QUAD(DOWN=+Y)
+
+                    // TOP!
+
+                    // FRONT QUAD
+
+                    // BACK QUAD
+
+                    // LEFT QUAD
+
+                    // RIGHT QUAD
+                };
             // Grass - top (2,9), bottom dirt (2,0), sides (3,0)
             // Also used for Debug (6) and any unknown ID
             case 0:
@@ -544,9 +694,9 @@ public class Chunk {
                     } else if (y == height) {
                         type = (height <= SEA_LEVEL + 1) 
                                 ? Block.BlockType.BlockType_Dirt     // beaches
-                                : Block.BlockType.BlockType_Grass;
+                                : Block.BlockType.BlockType_DeepStone;
                     } else if (y <= SEA_LEVEL) {
-                        type = Block.BlockType.BlockType_Bedrock;     // lakes
+                        type = Block.BlockType.BlockType_Flurp;     // lakes
                     }
 
                     //Need a way to tell if the block below is a dirt block

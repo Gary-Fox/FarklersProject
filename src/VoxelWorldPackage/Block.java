@@ -30,6 +30,7 @@ public class Block {
         BlockType_Dirt(3),
         BlockType_Stone(4),
         BlockType_Bedrock(5),
+        //(x : 12 and 13)
         BlockType_DeepStone(6),
         BlockType_Flurp(7),
         BlockType_OxygenOre(8),
