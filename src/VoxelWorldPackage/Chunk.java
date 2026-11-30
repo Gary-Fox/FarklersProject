@@ -185,22 +185,16 @@ public class Chunk {
     }
     
     // TODO: rework to get texture mapping working
-    private float[][] getCubeColor(Block block) {
-//        if (block == null) {
-//        // Fallback default colors if block is null
-//        return new float[][] {
-//            {1, 1, 1}, {1, 1, 1}, {1, 1, 1}, {1, 1, 1}, {1, 1, 1}, {1, 1, 1}
-//        };
-//    }
-
+    private float[][] getCubeColor(Block block) 
+    {
         float[][] white = {
             {1, 1, 1}, {1, 1, 1}, {1, 1, 1},
             {1, 1, 1}, {1, 1, 1}, {1, 1, 1}
         };
         if (block == null) return white;
         
-        switch (block.getID()) {
-            case 6: return new float[][] {
+        return switch (block.getID()) {
+            case 6 -> new float[][] {
                 {1f, 0f, 0f}, // Top: Red
                 {0f, 1f, 0f}, // Bottom: Green
                 {0f, 0f, 1f}, // Front: Blue
@@ -208,168 +202,52 @@ public class Chunk {
                 {1f, 0f, 1f}, // Left: Magenta
                 {0f, 1f, 1f}  // Right: Cyan
             };
-            default: return white;  
-        }
+            default -> white;
+        };
     }
-       
+    
+    //Method: createTextCube
+    //Purpose: To map the textures from terrain.png to the various cube types
     public static float[] createTexCube(float x, float y, Block block) {
         float offset = (1024f/16)/1024f;
-        
-
-        //AutoTextureOffset order: TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT
-        switch (block.getID()) {
+        return switch (block.getID()) 
+        {
+            // Grass - top (2,9), bottom dirt (2,0), sides (3,0)
+            //AutoTextureOffset order:              TOP,   BOTTOM, FRONT, BACK, LEFT, RIGHT
+            case 0 -> autoTextureOffset(x,y,offset, 2,9,   2,0,    3,0,   3,0,  3,0,  3,0);
             // Sand - tile (2,1)
-            case 1:
-                return autoTextureOffset(x,y,offset, 2, 1);
-            // Water - tile (15, 12)
-            case 2:
-                return autoTextureOffset(x,y,offset, 15,12);
+            case 1 -> autoTextureOffset(x,y,offset, 2, 1);
+            // Water - tile (15, 12)    
+            case 2 -> autoTextureOffset(x,y,offset, 15,12);
             // Dirt - tile (2, 0)
-            case 3:
-                return autoTextureOffset(x,y,offset, 2,0);
+            case 3 -> autoTextureOffset(x,y,offset, 2,0);
             // Stone - (tile 1,0)
-            case 4:
-                return autoTextureOffset(x,y,offset, 1,0);
+            case 4 -> autoTextureOffset(x,y,offset, 1,0);
             // Bedrock - tile (1,1)
-            case 5:
-                return autoTextureOffset(x,y,offset, 1,1);
+            case 5 -> autoTextureOffset(x,y,offset, 1,1);
             //Deepstone (4, 13)
-            case 6:
-                return autoTextureOffset(x,y,offset,4,13);
+            case 6 -> autoTextureOffset(x,y,offset,4,13);
             //Flurp (5, 12)
-            case 7:
-                return autoTextureOffset(x,y,offset, 5,12);
+            case 7 -> autoTextureOffset(x,y,offset, 5,12);
             //Oxygen Ore (4, 12)
-            case 8:
-                return autoTextureOffset(x,y,offset, 4,12);
+            case 8 -> autoTextureOffset(x,y,offset, 4,12);
             //Skull front(9, 12) sides/Bottom(7, 12) top(8, 12)
             // I was gonna use the pumpkin face at (6, 12), but I liked the three dots better
-            case 9:
-                //AutoTextureOffset order: TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT
-                return new float[]
-                {
-                    // TOP!
-                    x + offset*9, y + offset*13,
-                    x + offset*8, y + offset*13,
-                    x + offset*8, y + offset*12,
-                    x + offset*9, y + offset*12,
-                    
-                     // BOTTOM QUAD(DOWN=+Y)
-                     x + offset*8, y + offset*13,
-                    x + offset*7, y + offset*13,
-                    x + offset*7, y + offset*12,
-                    x + offset*8, y + offset*12,
-                    
-                    // FRONT QUAD
-                    x + offset*9, y + offset*13,
-                    x + offset*10, y + offset*13,
-                    x + offset*10, y + offset*12,
-                    x + offset*9, y + offset*12,
-                    
-                    // BACK QUAD
-                    x + offset*8, y + offset*13,
-                    x + offset*7, y + offset*13,
-                    x + offset*7, y + offset*12,
-                    x + offset*8, y + offset*12,
-                    // LEFT QUAD
-                    x + offset*7, y + offset*12,
-                    x + offset*8, y + offset*12,
-                    x + offset*8, y + offset*13,
-                    x + offset*7, y + offset*13,
-                    // RIGHT QUAD
-                    x + offset*7, y + offset*12,
-                    x + offset*8, y + offset*12,
-                    x + offset*8, y + offset*13,
-                    x + offset*7, y + offset*13
-                };                
+            //AutoTextureOffset order:              TOP,  BOTTOM, FRONT, BACK, LEFT, RIGHT    
+            case 9 -> autoTextureOffset(x,y,offset, 8,12, 7,12,   9,12,  7,12, 7,12, 7,12);
             //SpongeFungus (6, 13)
-            case 10:
-                return autoTextureOffset(x,y,offset, 6,13);                
+            case 10 -> autoTextureOffset(x,y,offset, 6,13);
             //AlienStone (5, 13)
-            case 11:
-                return autoTextureOffset(x,y,offset, 5,13);            
+            case 11 -> autoTextureOffset(x,y,offset, 5,13);
             //MrFarkle (8, 13)
-            case 12:
-                return autoTextureOffset(x,y,offset, 8,13);
+            case 12 -> autoTextureOffset(x,y,offset, 8,13);
             //AlienStone peaks top(2, 4) The rest is (5, 13)
-            // TODO: Add sides like grassblocks/snowblocks etc
-            case 13: 
-                return new float[]{};
+            case 13 -> new float[]{};
             //debug Sides(7, 13)  Top and bottom (7, 14)
-            case 14:
-                //AutoTextureOffset order: TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT
-                return new float[]
-                {
-                     // BOTTOM QUAD(DOWN=+Y)
-                    x + offset*8, y + offset*15,
-                    x + offset*7, y + offset*15,
-                    x + offset*7, y + offset*14,
-                    x + offset*8, y + offset*14,
-                    // TOP!
-                    x + offset*8, y + offset*15,
-                    x + offset*7, y + offset*15,
-                    x + offset*7, y + offset*14,
-                    x + offset*8, y + offset*14,
-                    // FRONT QUAD
-                    x + offset*7, y + offset*13,
-                    x + offset*8, y + offset*13,
-                    x + offset*8, y + offset*14,
-                    x + offset*7, y + offset*14,
-                    // BACK QUAD
-                    x + offset*8, y + offset*14,
-                    x + offset*7, y + offset*14,
-                    x + offset*7, y + offset*13,
-                    x + offset*8, y + offset*13,
-                    // LEFT QUAD
-                    x + offset*7, y + offset*13,
-                    x + offset*8, y + offset*13,
-                    x + offset*8, y + offset*14,
-                    x + offset*7, y + offset*14,
-                    // RIGHT QUAD
-                    x + offset*7, y + offset*13,
-                    x + offset*8, y + offset*13,
-                    x + offset*8, y + offset*14,
-                    x + offset*7, y + offset*14
-                }; 
-            // Grass - top (2,9), bottom dirt (2,0), sides (3,0)
             // Also any unknown ID
-            case 0:
-            // TODO: better default case
-            default:
-                //AutoTextureOffset order: TOP, BOTTOM, FRONT, BACK, LEFT, RIGHT
-                return new float[] {
-                    // TOP (first face drawn by createCube) - grass top
-                    x + offset*3, y + offset*10,
-                    x + offset*2, y + offset*10,
-                    x + offset*2, y + offset*9,
-                    x + offset*3, y + offset*9,
-                    // BOTTOM QUAD - dirt
-                    x + offset*3, y + offset*1,
-                    x + offset*2, y + offset*1,
-                    x + offset*2, y + offset*0,
-                    x + offset*3, y + offset*0,
-                    // FRONT QUAD
-                    x + offset*3, y + offset*0,
-                    x + offset*4, y + offset*0,
-                    x + offset*4, y + offset*1,
-                    x + offset*3, y + offset*1,
-                    // BACK QUAD
-                    x + offset*4, y + offset*1,
-                    x + offset*3, y + offset*1,
-                    x + offset*3, y + offset*0,
-                    x + offset*4, y + offset*0,
-                    // LEFT QUAD
-                    x + offset*3, y + offset*0,
-                    x + offset*4, y + offset*0,
-                    x + offset*4, y + offset*1,
-                    x + offset*3, y + offset*1,
-                    // RIGHT QUAD
-                    x + offset*3, y + offset*0,
-                    x + offset*4, y + offset*0,
-                    x + offset*4, y + offset*1,
-                    x + offset*3, y + offset*1};
-        
-        }
+            //AutoTextureOffset order:               TOP,  BOTTOM, FRONT, BACK, LEFT, RIGHT    
+            default -> autoTextureOffset(x,y,offset, 7,14, 7,14,   7,13,  7,13, 7,13, 7,13);
+        }; 
     }
     
     // Method: generateTerrain
@@ -377,7 +255,6 @@ public class Chunk {
     // small rolling hills plus rare large mountains, like Minecraft
     private void generateTerrain(int seed) 
     {
- 
         // Low persistence = smooth hills; larger feature size = wider shapes
         // REPLACE tempSeed with SEED when finishing.
         // Chunks are generated on random numbers for the sake of showing it's capabilities
@@ -498,7 +375,6 @@ public class Chunk {
         rebuildMesh(StartX, StartY, StartZ);
     }
     
-     //TO DO
     // Method: generateAlienTerrain
     // Purpose: fills Blocks with a layered heightmap from two simplex noises,
     // Generally uneven flat land with sudden spikes/hyper-terrain, like Dragon-Ball babeee
@@ -572,7 +448,7 @@ public class Chunk {
                             {
                                 type = Block.BlockType.BlockType_MrFarkle;
                             }
-                            else if (chance > 950)
+                            else if (chance > 965)
                             {
                                 type = Block.BlockType.BlockType_Skull;
                             }
@@ -587,15 +463,6 @@ public class Chunk {
                         type = Block.BlockType.BlockType_Flurp;     // lakes
                     }
 
-                    //Need a way to tell if the block below is a dirt block
-                    //That way if this block is empty, then we can make it a grass block
-                    /*
-                    if(Blocks[x][y-1][z])
-                    {
-                        
-                    }
-                    */
-
                     if (type != null) 
                     {
                         Blocks[x][y][z] = new Block(type);
@@ -606,12 +473,17 @@ public class Chunk {
     }
     
     
+    //Method: cleanup
+    //Purpose: deletes the GL buffers for vertexes, colors, and textures
     public void cleanup() {
         glDeleteBuffers(VBOVertexHandle);
         glDeleteBuffers(VBOColorHandle);
         glDeleteBuffers(VBOTextureHandle);
     }
     
+    //Method: autoTextureOffset
+    //Purpose: Creates and returns an array of floats who's values are needed for texture mapping
+    //Instead of manually writing 24 lines per new block/texture varient, we made it a function
     private static float[] autoTextureOffset(float x, float y, float offset, int posX, int posY)
     {
         int offX = posX + 1;
@@ -650,13 +522,16 @@ public class Chunk {
         };
         return returnArray;
     }
+    
+    //Method: autoTextureOffset
+    //Purpose: Overloaded function, helper function for texture mapping
+    //Allows for more control, useful for blocks with more than 1 texture across all quads
     private static float[] autoTextureOffset(float x, float y, float offset, int posX1, int posY1, int posX2, int posY2,
             int posX3, int posY3, int posX4, int posY4, int posX5, int posY5, int posX6, int posY6)
     {
         
         var returnArray = new float[]
         {
-            
             // TOP!
             x + offset*(posX1+1), y + offset*(posY1+1),
             x + offset*(posX1), y + offset*(posY1+1),
