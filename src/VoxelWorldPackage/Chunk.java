@@ -440,7 +440,8 @@ public class Chunk {
     // Method: generateTerrain
     // Purpose: fills Blocks with a layered heightmap from two simplex noises,
     // small rolling hills plus rare large mountains, like Minecraft
-    private void generateTerrain(int seed) {
+    private void generateTerrain(int seed) 
+    {
  
         // Low persistence = smooth hills; larger feature size = wider shapes
         // REPLACE tempSeed with SEED when finishing.
@@ -597,19 +598,23 @@ public class Chunk {
         StartY = startY;
         StartZ = startZ;
         
+        
         switch(terrainFlag)
         {
             case 1:
             {
                 generateAlienTerrain(seed);
+                break;
             }
             case 0:
             default:
             {
                 generateTerrain(seed);
+                break;
             }
         }
-
+        
+        
         rebuildMesh(startX, startY, startZ);
 
     }
