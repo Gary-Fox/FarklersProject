@@ -48,16 +48,21 @@ public class GUI {
         worldReference = f;
     }
 
+    // method: getBuildComplete
+    // purpose: returns of the GUI build was completed
     public boolean getBuildComplete() {
         return buildComplete;
     }
 
+    // method: setBuildComplete
+    // purpose: sets status of GUI build
     public void setBuildComplete(boolean b) {
         buildComplete = b;
     }
 
+    // method: buildGUI
+    // purpose: constructs the GUI using the UI objects and placing them in positions relative to the virtual resolution
     public void buildGUI() { 
-        float[] text    = { 1.0f, 1.0f, 1.0f, 1.0f };  // White text (alpha 1.0f)
         float[] normal  = { 0.2f, 0.2f, 0.2f, 1.0f };  // Dark gray
         float[] hover   = { 0.35f, 0.35f, 0.35f, 1.0f }; // Lighter gray
         float[] pressed = { 0.1f, 0.5f, 0.8f, 1.0f };  // Blue highlight
@@ -101,6 +106,8 @@ public class GUI {
         setBuildComplete(true);
     }
     
+    // method: addSaveFileSlot
+    // purpose: adds a SaveFileSlot UI object to the screen
     public void addSaveFileSlot(int id, int seed, Instant timestamp) { 
         float[] normal  = { 0.35f, 0.35f, 0.35f, 1.0f };
         float[] hover   = { 0.65f, 0.65f, 0.65f, 1.0f };
@@ -125,6 +132,8 @@ public class GUI {
         saveFiles.add(saveFileSlot);
     }
 
+    // method: renderGUI
+    // purpose: draws the UI elements to the screen and checks for updates on button clicks
     public void renderGUI() {
         if (!buildComplete) return;
         
@@ -174,22 +183,32 @@ public class GUI {
         glPopMatrix();
     }
 
+    // method: destroyGUI
+    // purpose: denotes the GUI as destroyed and no longer visible
     public void destroyGUI() {
         setBuildComplete(false);
     }
     
+    // method: setSavedSeed
+    // purpose: sets the seed to be saved to file
     public void setSavedSeed(int s) {
         savedSeed = s;
     }
     
+    // method: getSaveFileCount
+    // purpose: returns the number of save files
     public int getSaveFileCount() {
         return saveFiles.size();
     }
     
+    // method: getSelectedSaveFileSlot
+    // purpose: returns the currently clicked SaveFileSlot object
     public SaveFileSlot getSelectedSaveFileSlot() {
         return selectedSaveFileSlot;
     }
     
+    // method: setSelectedSaveFileSlot
+    // purpose: sets the currently clicked SaveFileSlot object
     public void setSelectedSaveFileSlot(SaveFileSlot s) {
         selectedSaveFileSlot = s;  
         for (SaveFileSlot save : saveFiles) {
@@ -199,6 +218,8 @@ public class GUI {
         }
     }
     
+    // method: loadSelectedSeed
+    // purpose: loads the world with the saved seed of the currently selected save slot
     public void loadSelectedSeed() {
         if (selectedSaveFileSlot == null) return;
         worldReference.updateSeed(selectedSaveFileSlot.getSeed());

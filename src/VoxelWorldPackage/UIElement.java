@@ -35,7 +35,6 @@ public class UIElement {
     private TrueTypeFont font;
     private Color textColor = Color.white;
 
-
     public UIElement(float x, float y, float width, float height, String text, int fontSize, float[] normalColor) {
         this.x = x;
         this.y = y;
@@ -49,6 +48,8 @@ public class UIElement {
         activeColor = normalColor;
     }
 
+    // method: render
+    // purpose: renders the UI Element to the screen with the matching size, position, text, and color
     public void render() {
         glDisable(GL_TEXTURE_2D);
         glColor4f(activeColor[0], activeColor[1], activeColor[2], activeColor[3]);
@@ -79,14 +80,20 @@ public class UIElement {
         }
     }
     
+    // method: getNormalColor
+    // purpose: returns the color of the UI element
     public float[] getNormalColor() {
         return normalColor;
     }
     
+    // method: setText
+    // purpose: sets the text on the UI element
     public void setText(String text) {
         this.text = text;
     }
     
+    // method: setActiveColor
+    // purpose: sets the currently active color of the UI element
     public void setActiveColor(float[] a) {
         activeColor = a;
     }

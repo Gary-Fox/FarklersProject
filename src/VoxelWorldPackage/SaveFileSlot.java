@@ -42,10 +42,12 @@ public class SaveFileSlot extends Button {
         this.timestamp = timestamp;
     }
     
+    // method: update
+    // purpose: Checks if hovered and clicked using resolution-neutral coordinates, does not automatically unselect like base Button
     @Override 
     public void update() {
-        int mouseX = Mouse.getX();
-        int mouseY = Display.getHeight() - Mouse.getY();
+        float mouseX = (Mouse.getX() / (float) Display.getWidth()) * VIRTUAL_WIDTH;
+        float mouseY = ((Display.getHeight() - Mouse.getY()) / (float) Display.getHeight()) * VIRTUAL_HEIGHT;
         boolean isMouseDown = Mouse.isButtonDown(0);
 
         isHovered = mouseX >= x && mouseX <= x + width &&
@@ -64,6 +66,8 @@ public class SaveFileSlot extends Button {
         wasMouseDown = isMouseDown; 
     }
     
+    // method: render
+    // purpose: calls the render code of the parent Button but does not unselected color when unhovered
     @Override
     public void render() {
         if (isSelected) {
@@ -72,6 +76,8 @@ public class SaveFileSlot extends Button {
         super.render();
     }
     
+    // method: clickAction
+    // purpose: overrides the click action of the button to set or nullify the save slot button 
     @Override
     public void clickAction() {
         SelectAction s = (SelectAction)getAction();
@@ -86,23 +92,33 @@ public class SaveFileSlot extends Button {
         }  
     }
     
+    // method: deselect
+    // purpose: denotes the save slot as unselected
     public void deselect() {
         isSelected = false;
         isPressed = false;
     }
     
+    // method: getSaveID
+    // purpose: returns the save id of the slot
     public int getSaveID() {
         return saveID;
     }
     
+    // method: getSeed
+    // purpose: returns the saved seed of the slot
     public int getSeed() {
         return savedSeed;
     }
     
+    // method: getTimestamp
+    // purpose: returns the saved timestamp of the slot
     public Instant getTimestamp() {
         return timestamp;
     }
     
+    // method: overwriteData
+    // purpose: overwrites the data stored in the slot with new data
     public void overwriteData(int id, int seed, Instant timestamp) {
         this.timestamp = timestamp;
         saveID = id;

@@ -61,6 +61,8 @@ public class SaveAction implements ButtonAction{
         }
     }
     
+    // method: onClick
+    // purpose: overrides the onClick action to save the seed, timestamp and id to a file
     @Override
     public void onClick(int[] params) {
         try {

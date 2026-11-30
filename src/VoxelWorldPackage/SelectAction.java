@@ -28,15 +28,20 @@ public class SelectAction implements ButtonAction{
         GUIReference = g;
     }
     
+    // method: onClick
+    // purpose: makes the onClick action do nothing
     @Override
     public void onClick(int[] params) {
-        
     }
     
+    // method: setSelectedSaveFileSlot
+    // purpose: sets the save file slot currently selected in GUI to itself
     public void setSelectedSaveFileSlot(SaveFileSlot s) {
         GUIReference.setSelectedSaveFileSlot(s);
     }
     
+    // method: clearSelectedSaveFileSlot
+    // purpose: clears the save file slot on deselection and sets the current one to null
     public void clearSelectedSaveFileSlot() {
         GUIReference.setSelectedSaveFileSlot(null);
     }

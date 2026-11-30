@@ -28,6 +28,8 @@ public class LoadAction implements ButtonAction{
         GUIReference = g;
     }
     
+    // method: onClick
+    // purpose: overrides the onClick action to load the selected seed when clicked
     @Override
     public void onClick(int[] params) {
         if (GUIReference.getSelectedSaveFileSlot() == null) 
