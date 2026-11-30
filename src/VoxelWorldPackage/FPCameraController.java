@@ -109,7 +109,7 @@ public class FPCameraController
         Block.BlockType.BlockType_AlienStone,
         Block.BlockType.BlockType_MrFarkle,
         Block.BlockType.BlockType_Debug,
-        Block.BlockType.BlockType_AlienStone,
+        Block.BlockType.BlockType_AlienStonePeak,
     };
     
     private int heldIndex = 1;  // start with dirt
