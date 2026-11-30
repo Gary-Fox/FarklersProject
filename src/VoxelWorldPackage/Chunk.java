@@ -806,11 +806,14 @@ public class Chunk {
                     Block.BlockType type = null;    // null = air
                     if (y == 0) {
                         type = Block.BlockType.BlockType_Bedrock;
-                    } else if (y < height - 3) {
+                    } else if (y < height/2) {
                         type = Block.BlockType.BlockType_DeepStone;
                     } else if (y < height) 
                     {
-                        chance = r.nextInt() % 15;
+                        //Chance for ore should be lower if on the surface
+                        chance = (height < SEA_LEVEL) 
+                                ? r.nextInt() % 15 
+                                : r.nextInt() % 50;
                         if(chance == 0)
                         {
                             type = Block.BlockType.BlockType_OxygenOre;
@@ -819,11 +822,31 @@ public class Chunk {
                         {
                             type = Block.BlockType.BlockType_AlienStone;
                         }
-                    } else if (y == height) {
-                        type = (height <= SEA_LEVEL + 1) 
-                                ? Block.BlockType.BlockType_SpongeFungus     // beaches
-                                : Block.BlockType.BlockType_Skull;
-                    } else if (y <= SEA_LEVEL) {
+                    }
+                    else if (y == height) {
+                        if(height <= SEA_LEVEL + 1)
+                        {
+                            type = Block.BlockType.BlockType_SpongeFungus;
+                        } 
+                        else
+                        {
+                            chance = r.nextInt() % 50;
+                            if(chance == 0)
+                            {
+                                type = Block.BlockType.BlockType_MrFarkle;
+                            }
+                            else if (chance < 2)
+                            {
+                                type = Block.BlockType.BlockType_Skull;
+                            }
+                            else
+                            {
+                                type = Block.BlockType.BlockType_AlienStone;
+                            }
+                        }
+
+                    }
+                    else if (y <= SEA_LEVEL) {
                         type = Block.BlockType.BlockType_Flurp;     // lakes
                     }
 
