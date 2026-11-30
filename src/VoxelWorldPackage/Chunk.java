@@ -381,6 +381,22 @@ public class Chunk {
                     x + offset*2, y + offset*1,
                     x + offset*2, y + offset*2,
                     x + offset*1, y + offset*2};
+            //Deepstone ()
+            case 6:
+            //Flurp ()
+            case 7:
+            //Oxygen Ore
+            case 8:
+            //Skull
+            case 9:
+            //SpongeFungus ()
+            case 10:
+            //AlienStone ()
+            case 11:
+            //MrFarkle ()
+            case 12:
+            //debug ()
+            case 13:
             // Grass - top (2,9), bottom dirt (2,0), sides (3,0)
             // Also used for Debug (6) and any unknown ID
             case 0:

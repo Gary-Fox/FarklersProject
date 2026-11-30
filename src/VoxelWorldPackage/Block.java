@@ -30,7 +30,14 @@ public class Block {
         BlockType_Dirt(3),
         BlockType_Stone(4),
         BlockType_Bedrock(5),
-        BlockType_Debug(6);
+        BlockType_DeepStone(6),
+        BlockType_Flurp(7),
+        BlockType_OxygenOre(8),
+        BlockType_Skull(9),
+        BlockType_SpongeFungus(10),
+        BlockType_AlienStone(11),
+        BlockType_MrFarkle(12),
+        BlockType_Debug(13);
         
         private int BlockID;
         
