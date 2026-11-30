@@ -4,7 +4,7 @@
 * class: CS 4450.01 - Computer Graphics
 *
 * assignment: Check Point 2
-* date last modified: 10/27/2026
+* date last modified: 10/30/2026
 *
 * purpose: A container class for data of a given Block used to build a Chunk in Chunk.java.
 *
@@ -22,6 +22,7 @@ public class Block {
     private boolean isActive;
     private BlockType Type;
     private float x, y, z;
+    private static final int numOfBlockTypes = 14;
     
     public enum BlockType {
         BlockType_Grass(0),
@@ -65,7 +66,6 @@ public class Block {
     
     // Method: setCoords
     // Purpose: sets the coordinate data for the Block
-    
     public void setCoords(float x, float y, float z) {
         this.x = x;
         this.y = y;
@@ -90,8 +90,32 @@ public class Block {
         return Type.GetID();
     }
     
+    // Method: setID()
+    // Purpose: sets the Block's Type ID
     public void setID(int i)
     {
         Type.SetID(i); 
     }
+    
+    
+    //This was supposed to help us add all block types to the block-placing scroll wheel.
+    //It didn't wanna work :(
+    /*
+    static public BlockType[] getAllTypes()
+    {  
+        BlockType[] allBlocks = new BlockType[numOfBlockTypes]; //= BlockType.values();
+        
+        allBlocks = BlockType.values();
+        
+        
+        for (BlockType b : BlockType.values()) 
+        {
+            allBlocks.push(b);
+        }
+        
+        
+        return allBlocks;
+    }
+     */
+    
 }

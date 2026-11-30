@@ -6,7 +6,7 @@ package VoxelWorldPackage;
 * class: CS 4450.01 - Computer Graphics
 *
 * assignment: Check Point 2
-* date last modified: 11/5/2026
+* date last modified: 11/30/2026
 *
 * purpose: Provide camera control to the user, along with the render() method that displays to the screen.
 * It not only handles the mechanical shifting of the pitch and yaw, but also handles keyboard inputs
@@ -91,12 +91,25 @@ public class FPCameraController
     private int previousY;
     private int previousZ;
     
+    //It would be great if we could automate this!
     // Block types the player can place, cycled with the scroll wheel
-    private final Block.BlockType[] placeable = {
+    private final Block.BlockType[] placeable = 
+    {
+
+        
         Block.BlockType.BlockType_Grass,
         Block.BlockType.BlockType_Dirt,
         Block.BlockType.BlockType_Stone,
         Block.BlockType.BlockType_Sand,
+        Block.BlockType.BlockType_DeepStone,
+        Block.BlockType.BlockType_Flurp,
+        Block.BlockType.BlockType_OxygenOre,
+        Block.BlockType.BlockType_Skull,
+        Block.BlockType.BlockType_SpongeFungus,
+        Block.BlockType.BlockType_AlienStone,
+        Block.BlockType.BlockType_MrFarkle,
+        Block.BlockType.BlockType_Debug,
+        Block.BlockType.BlockType_AlienStone,
     };
     
     private int heldIndex = 1;  // start with dirt
@@ -599,7 +612,8 @@ public class FPCameraController
         {
             time = Sys.getTime();
             lastTime = time;
-            if (!guiVisible) {
+            if (!guiVisible) 
+            {
                 // remember where player was located before moving, for collision
                 Vector3f before = new Vector3f(position.x, position.y, position.z);
                 
@@ -719,7 +733,6 @@ public class FPCameraController
                 }
             }   
             
-            //if (Keyboard.)
             //set the modelview matrix back to the identity
             glLoadIdentity();
             //look through the camera before you draw anything
@@ -749,7 +762,6 @@ public class FPCameraController
         
         try
         {
-            
             //testChunk.render();
             for(Chunk c : listOfChunks)
             {

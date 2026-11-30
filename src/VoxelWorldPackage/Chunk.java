@@ -4,7 +4,7 @@
 * class: CS 4450.01 - Computer Graphics
 *
 * assignment: Check Point 2
-* date last modified: 11/5/2026
+* date last modified: 11/30/2026
 *
 * purpose: Builds a Chunk object out of Blocks by inserting the geometry data into the GLBuffer,
 * including position and color. 
@@ -901,12 +901,12 @@ public class Chunk {
                         } 
                         else
                         {
-                            chance = r.nextInt() % 50;
+                            chance = r.nextInt() % 100;
                             if(chance == 0)
                             {
                                 type = Block.BlockType.BlockType_MrFarkle;
                             }
-                            else if (chance < 2)
+                            else if (chance == 1 || chance == 2)
                             {
                                 type = Block.BlockType.BlockType_Skull;
                             }
