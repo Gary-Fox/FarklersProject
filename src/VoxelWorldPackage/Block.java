@@ -36,7 +36,7 @@ public class Block {
         BlockType_Skull(9),
         BlockType_SpongeFungus(10),
         BlockType_AlienStone(11),
-        BlockType_Willard(12),
+        BlockType_MrFarkle(12),
         BlockType_Debug(13);
         
         private int BlockID;
