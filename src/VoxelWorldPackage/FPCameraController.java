@@ -19,7 +19,7 @@ package VoxelWorldPackage;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-import VoxelWorldPackage.Vector3Float;
+//import VoxelWorldPackage.Vector3Float;
 import org.lwjgl.util.vector.Vector3f;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
@@ -46,14 +46,20 @@ public class FPCameraController
     //the rotation around the X axis of the camera
     private float pitch = 0.0f;
     private Vector3Float me;
-    private final int WORLD_SIZE = 2;
+
+    private final int WORLD_SIZE = 3;
+
+    //private final int WORLD_SIZE = 2;
     private boolean guiVisible = false;
     private GUI g;
+    private int terrainFlag = 0;
+    //terrain
+
     
     private Chunk testChunk;
     List<Chunk> listOfChunks = new ArrayList<>();
     
-    private Random r = new Random();
+    private final Random r = new Random();
     private int randomSeed = r.nextInt();
     
     //Method: FPCameraController
@@ -187,25 +193,10 @@ public class FPCameraController
         float movementSpeed = .35f;
         //hide the mouse
         Mouse.setGrabbed(true);
-        int chunkOffset = Chunk.CHUNK_SIZE;
+        //int chunkOffset = Chunk.CHUNK_SIZE;
         
-        
-        testChunk = new Chunk(0, 0, 0, randomSeed);
+        testChunk = new Chunk(0, 0, 0, randomSeed, terrainFlag);
         g.setSavedSeed(randomSeed);
-
-        //istOfChunks.add(testChunk);
-        //Adding more chunks to showcase randomization
-        //listOfChunks.add(new Chunk(0 + (testChunk.CHUNK_SIZE * 2), 0 + (testChunk.CHUNK_SIZE * 2), 0 + (2 * testChunk.CHUNK_SIZE)));
-        /*
-        listOfChunks.add(new Chunk(0 + testChunk.CHUNK_SIZE * 2, 0, 0 + testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 - testChunk.CHUNK_SIZE * 2, 0, 0 - testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 + testChunk.CHUNK_SIZE * 2, 0, 0 - testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 - testChunk.CHUNK_SIZE * 2, 0, 0 + testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0, 0, 0 + testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0, 0, 0 - testChunk.CHUNK_SIZE * 2, randomSeed));
-        listOfChunks.add(new Chunk(0 + testChunk.CHUNK_SIZE * 2, 0, 0, randomSeed));
-        listOfChunks.add(new Chunk(0 - testChunk.CHUNK_SIZE * 2, 0, 0, randomSeed));
-        */
         
         //Creating algorithm for a square of chunks
         //The square should be SIZE distance away from where the player is (center of the square)
@@ -215,9 +206,11 @@ public class FPCameraController
         while (!Display.isCloseRequested() &&
         !Keyboard.isKeyDown(Keyboard.KEY_ESCAPE))
         {
+         
             time = Sys.getTime();
             lastTime = time;
-            if (!guiVisible) {
+            if (!guiVisible) 
+            {
                 //distance in mouse movement
                 //from the last getDX() call.
                 dx = Mouse.getDX();
@@ -256,17 +249,47 @@ public class FPCameraController
                 {
                     this.moveDown(movementSpeed);
                 }
-                if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT))
+                //Controls which terrain generation we're working with
+                //Should only swap/regenerate if we're not alread in the current type
+                if(Keyboard.isKeyDown(Keyboard.KEY_0))
+                {
+                    if(!(terrainFlag == 0))
+                    {
+                        terrainFlag = 0;
+                        generateWorld();
+                    }
+
+                }
+                if(Keyboard.isKeyDown(Keyboard.KEY_1))
+                {
+                    if(!(terrainFlag == 1))
+                    {
+                        terrainFlag = 1;
+                        generateWorld();
+                    }
+                }
+                //Regenerate seed to show off terrain generation
+                //DEBUG TOOL
+                if(Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) && 
+                        Keyboard.isKeyDown(Keyboard.KEY_EQUALS))
+                {
+                  randomSeed = r.nextInt();
+                  generateWorld();
+                }
+                //Sprint button
+                if (Keyboard.isKeyDown(Keyboard.KEY_Q) || Keyboard.isKeyDown(Keyboard.KEY_RSHIFT))
                 {
                     movementSpeed = .70f;
                 }
+                //Unsprints after release (Definatley could refactor this...)
                 else
                 {
                     movementSpeed = .35f;
                 }
             }      
             
-            while (Keyboard.next()) {
+            while (Keyboard.next()) 
+            {
                 // Check if the event is a key press (not a release)
                 if (Keyboard.getEventKeyState()) {
                     int key = Keyboard.getEventKey();
@@ -286,8 +309,7 @@ public class FPCameraController
                     }
                 }
             }   
-            
-            //if (Keyboard.)
+
             //set the modelview matrix back to the identity
             glLoadIdentity();
             //look through the camera before you draw anything
@@ -302,7 +324,10 @@ public class FPCameraController
             //draw the buffer to the screen
             Display.update();
             Display.sync(60);
-            //movementSpeed = .35f;
+            
+            //add a function to generate more chunks/de-load previous chunks?
+            //It would have to call a function, probably. Maybe get a new list of chunks and hurl them out into the world.
+            //How does one deload though?
         }
             Display.destroy();
         
@@ -334,7 +359,7 @@ public class FPCameraController
             for (int j = -WORLD_SIZE; j <= WORLD_SIZE; j++) {
                 int chunkOffsetX = Chunk.CHUNK_SIZE * (2 * i);
                 int chunkOffsetZ = Chunk.CHUNK_SIZE * (2 * j);
-                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed));
+                listOfChunks.add(new Chunk((int)position.x + chunkOffsetX, 0, (int)position.z + chunkOffsetZ, randomSeed, terrainFlag));
             }
         }
     }

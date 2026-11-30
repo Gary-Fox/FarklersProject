@@ -475,6 +475,83 @@ public class Chunk {
         }
     }
     
+    //TO DO
+    // Method: generateAlienTerrain
+    // Purpose: fills Blocks with a layered heightmap from two simplex noises,
+    // Generally uneven flat land with sudden spikes/hyper-terrain, like Dragon-Ball babeee
+    private void generateAlienTerrain(int seed)
+    {
+        
+        // Low persistence = smooth hills; larger feature size = wider shapes
+        SimplexNoise hills = new SimplexNoise(65, 0.45, seed); //Should be fairly flat terrain with little variation
+        //28 0.65 : somewhat desired results
+        // 65 0.85 : The Maze(tm)
+        //75 0.75 : More Karst like plateaus
+        SimplexNoise Karst = new SimplexNoise(85, 0.75, seed + 1); //Should be hyper vertical structures
+        //SimplexNoise pillars = new SimplexNoise(65, 0.65, seed + 2);
+        
+        Blocks = new Block[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
+        
+        for (int x = 0; x < CHUNK_SIZE; x++) 
+        {
+            for (int z = 0; z < CHUNK_SIZE; z++) 
+            {
+                // World block coordinates, so neighboring chunks would line up
+                int wx = StartX / CUBE_LENGTH + x;
+                int wz = StartZ / CUBE_LENGTH + z;
+                
+                // 2D noise per column
+                double base = (hills.getNoise(wx, wz) - 0.15);  // about -1 to 1, minus 0.15 for more visible water
+                double m = (Karst.getNoise(wx, wz) + 1) / 2;    // 0 to 1
+                m = m * m * m * m;                              // More m's means more rare
+                //Trying my darndest to get am mix of Karst with pillars
+                //double n = (pillars.getNoise(wx, wz));
+                //n = n * n * n; //* n;
+                
+                //Adds sea level
+                int height = (int) (SEA_LEVEL + base * 4 + m * (CHUNK_SIZE - SEA_LEVEL - 2));
+                
+                //MAximum height
+                height = Math.max(1, Math.min(CHUNK_SIZE - 1, height));
+                
+                // Fill the column in layers bottom to top
+                for (int y = 0; y < CHUNK_SIZE; y++) 
+                {
+                    Block.BlockType type = null;    // null = air
+                    if (y == 0) {
+                        type = Block.BlockType.BlockType_Bedrock;
+                    } else if (y < height - 3) {
+                        type = Block.BlockType.BlockType_Sand;
+                    } else if (y < height) {
+                        type = Block.BlockType.BlockType_Stone;
+                    } else if (y == height) {
+                        type = (height <= SEA_LEVEL + 1) 
+                                ? Block.BlockType.BlockType_Dirt     // beaches
+                                : Block.BlockType.BlockType_Grass;
+                    } else if (y <= SEA_LEVEL) {
+                        type = Block.BlockType.BlockType_Bedrock;     // lakes
+                    }
+                    
+                    //Need a way to tell if the block below is a dirt block
+                    //That way if this block is empty, then we can make it a grass block
+                    /*
+                    if(Blocks[x][y-1][z])
+                    {
+                        
+                    }
+                    */
+                    
+                    if (type != null) 
+                    {
+                        Blocks[x][y][z] = new Block(type);
+                    }
+                }
+            }   
+        }
+    }
+    
+    //method: cleanup()
+    //purpose:  deletes the grapgics buffers to load additional data while forgeting the old.
     public void cleanup() {
         glDeleteBuffers(VBOVertexHandle);
         glDeleteBuffers(VBOColorHandle);
@@ -482,7 +559,7 @@ public class Chunk {
     }
 
     
-    public Chunk(int startX, int startY, int startZ, int seed) 
+    public Chunk(int startX, int startY, int startZ, int seed, int terrainFlag) 
     {
 
         //height = (startY + (int)(100*noise.getNoise(i,j,k)) * CUBE_LENGTH);
@@ -493,9 +570,7 @@ public class Chunk {
             System.out.print("ER-ROAR!");
             e.printStackTrace();
         }
-        
-        
-        
+
         // Initialize handles exactly once here
         VBOColorHandle = glGenBuffers();
         VBOVertexHandle = glGenBuffers();
@@ -505,7 +580,13 @@ public class Chunk {
         StartY = startY;
         StartZ = startZ;
         
-        generateTerrain(seed);
+        if(terrainFlag == 1)
+        {
+            generateAlienTerrain(seed);
+        }else
+        {
+            generateTerrain(seed);
+        }
         rebuildMesh(startX, startY, startZ);
 
     }
