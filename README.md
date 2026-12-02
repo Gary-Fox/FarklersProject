@@ -1,6 +1,6 @@
 # Farklers Voxel World
 
-A Minecraft-style voxel world built in Java with LWJGL 2 and OpenGL
+A Minecraft-style voxel world built in Java with LWJGL 2 and OpenGL on Apache Netbeans
 
 ## Features
 
