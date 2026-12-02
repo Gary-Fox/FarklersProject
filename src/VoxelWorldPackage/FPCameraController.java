@@ -5,8 +5,8 @@ package VoxelWorldPackage;
 * authors: Isabeau Cantoran, Kian Naderi, Jacob Carrasco. (The Farklers)
 * class: CS 4450.01 - Computer Graphics
 *
-* assignment: Check Point 2
-* date last modified: 11/30/2026
+* assignment: Semester Project - Final Check Point
+* date last modified: 12/1/2026
 *
 * purpose: Provide camera control to the user, along with the render() method that displays to the screen.
 * It not only handles the mechanical shifting of the pitch and yaw, but also handles keyboard inputs
@@ -19,7 +19,7 @@ package VoxelWorldPackage;
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-import VoxelWorldPackage.Vector3Float;
+//import VoxelWorldPackage.Vector3Float;
 import org.lwjgl.util.vector.Vector3f;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
@@ -33,7 +33,7 @@ import java.util.Random;
 import java.nio.FloatBuffer;
 import org.lwjgl.BufferUtils;
 
-import org.lwjgl.opengl.GL11;
+//import org.lwjgl.opengl.GL11;
 
 /**
  *
@@ -53,10 +53,10 @@ public class FPCameraController
     private boolean guiVisible = false;
     private GUI g;
     
-    private Chunk testChunk;
+
     List<Chunk> listOfChunks = new ArrayList<>();
     
-    private Random r = new Random();
+    private final Random r = new Random();
     private int randomSeed = r.nextInt();
     
     private int terrainFlag = 0;
@@ -141,8 +141,7 @@ public class FPCameraController
     {
         //increment the pitch by the amount param
         pitch -= amount;
-    }
-    
+    }   
     //Method: moveUp
     //Purpose: Moves the camera up relative to it's yaw
     public void moveUp(float distance)
@@ -157,7 +156,6 @@ public class FPCameraController
         position.y += distance;
         //updateLight(0, distance, 0);
     }
-    
     //Method: walkForward
     //Purpose: moves the camera forward relative to its current yaw
     public void walkForward(float distance)
@@ -168,7 +166,6 @@ public class FPCameraController
         position.z += zOffset;
         updateLight(-xOffset, 0, zOffset);
     }
-    
     //Method: walkBackwards
     //Purpose: moves the camera backward relative to its current yaw
     public void walkBackwards(float distance)
@@ -179,7 +176,6 @@ public class FPCameraController
         position.z -= zOffset;
         updateLight(xOffset, 0, -zOffset);
     }
-    
     //Method: strafeLeft
     //Purpose: strafes the camera left relative to its current rotation
     public void strafeLeft(float distance) 
@@ -189,8 +185,7 @@ public class FPCameraController
         position.x -= xOffset;
         position.z += zOffset;
         updateLight(-xOffset, 0, zOffset);
-    }
-    
+    } 
     //Method: strafeRight
     //Purpose: strafes the camera right relative to its current yaw
     public void strafeRight(float distance)
@@ -201,7 +196,6 @@ public class FPCameraController
         position.z += zOffset;
         updateLight(-xOffset, 0, zOffset);
     }
-    
     //Method: lookThrough
     //Purpose: translates and rotate the matrix so that it looks through the camera
     //this does basically what gluLookAt() does
@@ -218,7 +212,6 @@ public class FPCameraController
         lightPosition.put(lPosition.x).put(lPosition.y).put(lPosition.z).put(1.0f).flip();
         glLight(GL_LIGHT0, GL_POSITION, lightPosition);
     }
-    
     //Method: updateLight
     //Purpose: Moving the light along with the camera. Should be called whenever the camera moves.
     public void updateLight(float offsetX, float offsetY, float offsetZ)
@@ -227,7 +220,6 @@ public class FPCameraController
         lightPosition.put(lPosition.x += offsetX).put(lPosition.y += offsetY).put(lPosition.z += offsetZ).put(1.0f).flip();
         glLight(GL_LIGHT0, GL_POSITION, lightPosition);
     }
-    
     // Method: toggleGravity
     // Purpose: turns gravity on or off (collision is always on)
     public void toggleGravity() {
@@ -236,7 +228,6 @@ public class FPCameraController
         
         System.out.println("Gravity: " + (gravityEnabled ? "ON" : "OFF"));
     }
-    
     // Method: collides
     // Purpose: builds the player's axis-aligned bounding box (AABB) around the camera
     // and tests it against every chunk generated
@@ -260,7 +251,6 @@ public class FPCameraController
         
         return false;
     }
-    
     // Method: resolveMove
     // Purpose: collision response - undoes the part of this frame's movement that would go
     // into a block, one axis at a time so the player slides along walls
@@ -300,7 +290,6 @@ public class FPCameraController
         // take back whatever part of the step collision cancelled
         updateLight(position.x - tx, 0, position.z - tz);
     }
-    
     // Method: applyGravity
     // Purpose: pulls the player down each frame and stops them on solid ground
     private void applyGravity() {
@@ -336,7 +325,6 @@ public class FPCameraController
             updateLight(position.x - oldX, 0, position.z - oldZ);   // keep the light with the player
         }
     }
-    
     // Method: jump
     // Purpose: launches the player upward if gravity is on and they are standing on something
     private void jump() {
@@ -345,7 +333,6 @@ public class FPCameraController
             onGround = false;
         }
     }
-    
     // Method: chunkForCell
     // Purpose: finds the chunk that contains a global grid cell (or null if outside the world)
     private Chunk chunkForCell(int cx, int cz) {
@@ -361,7 +348,6 @@ public class FPCameraController
         
         return null;
     }
-    
     // Method: blockAtCell
     // Purpose: returns the block at a global grid cell, or null for air / outside the world
     private Block blockAtCell(int cx, int cy, int cz) {
@@ -375,7 +361,6 @@ public class FPCameraController
         
         return c.getBlock(Math.floorMod(cx, size), cy, Math.floorMod(cz, size));
     }
-    
     // Method isSolidCell
     // Purpose: true if the ray should stop here (water does not stop it)
     private boolean isSolidCell(int cx, int cy, int cz) {
@@ -383,7 +368,6 @@ public class FPCameraController
         
         return b != null && b.getID() != Block.BlockType.BlockType_Water.GetID();
     }
-    
     // Method: castRay
     // Purpose: ray casting from the eye along the look direction.
     // Primary ray: P + t * d, with P = eye position and d = look direction.
@@ -460,7 +444,6 @@ public class FPCameraController
             }
         }
     }
-    
     // Method: breakBlock
     // Purpose: removes the targeted block (bedrock cannot be broken)
     private void breakBlock() {
@@ -477,8 +460,7 @@ public class FPCameraController
         int size = Chunk.CHUNK_SIZE;
         
         c.setBlock(Math.floorMod(hitX, size), hitY, Math.floorMod(hitZ, size), null);
-    }
-    
+    } 
     // Method: placeBlock
     // Purpose: places the held block against the face of the targeted block
     private void placeBlock() {
@@ -508,7 +490,6 @@ public class FPCameraController
             c.setBlock(lx, previousY, lz, old == null ? null : Block.BlockType.BlockType_Water);
         }
     }
-    
     // Method handleMouse
     // Purpose: left click = break, right click = place, scroll = change held block
     private void handleMouse() {
@@ -531,7 +512,6 @@ public class FPCameraController
             }
         }
     }
-    
     // Method: drawTargetOutline
     // Purpose: draws a black wireframe box around the block the player is looking at 
     private void drawTargetOutline() {
@@ -579,7 +559,6 @@ public class FPCameraController
         
         glPopAttrib();
     }
-    
     //Method: gameLoop
     //Purpose: loops until the program is closed, handle all keybaord inputs and translate them 
     // into movement in world space.
@@ -587,21 +566,17 @@ public class FPCameraController
     {
         //FPCameraController camera = new FPCameraController(0, 0, -5);
         // theres already a camera in main except its called fp, having camera in here makes a second one
+        
         float dx = 0.0f;
         float dy = 0.0f;
         float dt = 0.0f; //length of frame
         float lastTime = 0.0f; // when the last frame was
         long time = 0;
+
         float mouseSensitivity = 0.09f;
         float movementSpeed = .35f;
         //hide the mouse
         Mouse.setGrabbed(true);
-        int chunkOffset = Chunk.CHUNK_SIZE;
-        
-        
-        testChunk = new Chunk(0, 0, 0, randomSeed, terrainFlag);
-        g.setSavedSeed(randomSeed);
-        
         //Creating algorithm for a square of chunks
         //The square should be SIZE distance away from where the player is (center of the square)
         //SIZE distance north, south, east, west, and along the diagonals
@@ -616,14 +591,12 @@ public class FPCameraController
             {
                 // remember where player was located before moving, for collision
                 Vector3f before = new Vector3f(position.x, position.y, position.z);
-                
                 //distance in mouse movement
                 //from the last getDX() call.
                 dx = Mouse.getDX();
                 //distance in mouse movement
                 //from the last getDY() call.
                 dy = Mouse.getDY();
-
                 this.yaw(dx * mouseSensitivity);
                 this.pitch(dy * mouseSensitivity); 
                 //when passing in the distance to move
@@ -663,7 +636,7 @@ public class FPCameraController
                         this.moveDown(movementSpeed);
                     }
                 }
-                if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT))
+                if (Keyboard.isKeyDown(Keyboard.KEY_RSHIFT) || Keyboard.isKeyDown(Keyboard.KEY_Q))
                 {
                     movementSpeed = .70f;
                 }
@@ -674,10 +647,8 @@ public class FPCameraController
                 // gravity only runs when toggled on by player
                 this.resolveMove(before);
                 this.applyGravity();
-                
                 this.castRay();     // find the block being looked at
                 this.handleMouse(); // break / place / scroll
-                
                 //Controls which terrain generation we're working with
                 //Should only swap/regenerate if we're not alread in the current type
                 if(Keyboard.isKeyDown(Keyboard.KEY_0))
@@ -706,7 +677,6 @@ public class FPCameraController
                   generateWorld();
                 }
             }      
-            
             while (Keyboard.next()) {
                 // Check if the event is a key press (not a release)
                 if (Keyboard.getEventKeyState()) {
@@ -732,25 +702,20 @@ public class FPCameraController
                     }
                 }
             }   
-            
             //set the modelview matrix back to the identity
             glLoadIdentity();
             //look through the camera before you draw anything
             this.lookThrough();
             glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-            //you would draw your scene here.
             render();
-            
             if (guiVisible) {
                 g.renderGUI();
             } 
             //draw the buffer to the screen
             Display.update();
             Display.sync(60);
-            //movementSpeed = .35f;
         }
             Display.destroy();
-        
     }
         
     
@@ -758,8 +723,7 @@ public class FPCameraController
     //Purpose: Draw out graphics into world space, creating the world for exploration
     private void render() 
     {
-        //System.out.println(randomSeed);
-        
+
         try
         {
             //testChunk.render();
@@ -768,13 +732,19 @@ public class FPCameraController
                 c.render();
             }
             
-            if (!guiVisible) {
+            if (!guiVisible) 
+            {
                 drawTargetOutline();
             }
         }catch(Exception e){e.printStackTrace();}
     }
     
-    private void generateWorld() {
+    //Method: generateWorld
+    //Purpose: creates a series of chunks, idealy in a square shape
+    //The world should be 1 chunk tall
+    //This method uses WORLD_SIZE to determine the size of the square/world rendered
+    private void generateWorld() 
+    {
         for (Chunk c : listOfChunks) {
             c.cleanup();
         }
@@ -789,19 +759,20 @@ public class FPCameraController
                 int chunkOffsetX = Chunk.CHUNK_SIZE * (2 * i);
                 int chunkOffsetZ = Chunk.CHUNK_SIZE * (2 * j);
                 
-                listOfChunks.add(new Chunk(originX + chunkOffsetX, 0, originZ + chunkOffsetZ, randomSeed, terrainFlag));
+                listOfChunks.add(new Chunk(originX + chunkOffsetX, 0, originZ + chunkOffsetZ,
+                        randomSeed, terrainFlag));
             }
         }
-        
         // Center of the middle chunk, used for respawning
         spawnX = originX + Chunk.CHUNK_SIZE - 1;
         spawnZ = originZ + Chunk.CHUNK_SIZE - 1;
-        
         gridOriginX = originX;
         gridOriginZ = originZ;
     }
 
-    
+    //Method: UpdateSeed()
+    //Purpose: Updates the seed the current game is using to generate
+    //Regenerates world according to this new seed
     public void updateSeed(int newSeed) {
         randomSeed = newSeed;
         g.setSavedSeed(newSeed);

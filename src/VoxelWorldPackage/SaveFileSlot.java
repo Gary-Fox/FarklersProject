@@ -3,7 +3,7 @@
 * authors: Isabeau Cantoran, Kian Naderi, Jacob Carrasco. (The Farklers)
 * class: CS 4450.01 - Computer Graphics
 *
-* assignment: Check Point 1
+* assignment: Semester Project - Final Check Point
 * date last modified: 10/17/2026
 *
 * purpose: A child of the Button class with specialized data containers and functionality for save file slots

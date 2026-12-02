@@ -5,8 +5,8 @@ package VoxelWorldPackage;
 * authors: Isabeau Cantoran, Kian Naderi, Jacob Carrasco. (The Farklers)
 * class: CS 4450.01 - Computer Graphics
 *
-* assignment: Check Point 1
-* date last modified: 11/29/2026
+* assignment: Semester Project - Final Check Point
+* date last modified: 12/1/2026
 *
 * purpose: This program will be capable of creating a camera within 3 dimensional space, along with
 * rudimentary movement in world coordinates. Part i of a 3D voxel game world project.
@@ -22,19 +22,13 @@ package VoxelWorldPackage;
  * @author Fur4l
  */
 
-//import java.io.BufferedReader;
-//import java.io.FileReader;
-//import java.io.IOException;
-import VoxelWorldPackage.FPCameraController;
-import java.util.*;
-import org.lwjgl.input.Keyboard;
+
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.DisplayMode;
 import static org.lwjgl.opengl.GL11.*;
 import org.lwjgl.util.glu.GLU;
 import java.nio.FloatBuffer;
 import org.lwjgl.BufferUtils;
-//import org.lwjgl.util.glu.GLU;
 
 public class Main 
 {

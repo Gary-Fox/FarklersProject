@@ -5,7 +5,7 @@ package VoxelWorldPackage;
 * authors: Isabeau Cantoran, Kian Naderi, Jacob Carrasco. (The Farklers)
 * class: CS 4450.01 - Computer Graphics
 *
-* assignment: Check Point 1
+* assignment: Semester Project - Final Check Point
 * date last modified: 10/17/2026
 *
 * purpose: A class used to hold three float values, correlating to x, y, and z coordinates. 

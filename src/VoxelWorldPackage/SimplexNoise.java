@@ -3,7 +3,7 @@
 * authors: Stefan Gustavson
 * class: CS 4450.01 - Computer Graphics
 *
-* assignment: Check Point 2
+* assignment: Semester Project - Final Check Point
 * date last modified: 11/4/2026
 *
 * purpose: Generate noise based on the SimplexNoise algorithm, imported from Canvas.

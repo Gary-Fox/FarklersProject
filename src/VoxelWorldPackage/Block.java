@@ -3,7 +3,7 @@
 * authors: Isabeau Cantoran, Kian Naderi, Jacob Carrasco. (The Farklers)
 * class: CS 4450.01 - Computer Graphics
 *
-* assignment: Check Point 2
+* assignment: Semester Project - Final Check Point
 * date last modified: 10/30/2026
 *
 * purpose: A container class for data of a given Block used to build a Chunk in Chunk.java.
@@ -96,27 +96,5 @@ public class Block {
     public void setID(int i)
     {
         Type.SetID(i); 
-    }
-    
-    
-    //This was supposed to help us add all block types to the block-placing scroll wheel.
-    //It didn't wanna work :(
-    /*
-    static public BlockType[] getAllTypes()
-    {  
-        BlockType[] allBlocks = new BlockType[numOfBlockTypes]; //= BlockType.values();
-        
-        allBlocks = BlockType.values();
-        
-        
-        for (BlockType b : BlockType.values()) 
-        {
-            allBlocks.push(b);
-        }
-        
-        
-        return allBlocks;
-    }
-     */
-    
+    }    
 }

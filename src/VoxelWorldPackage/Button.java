@@ -1,3 +1,17 @@
+/***************************************************************
+* file: Button.java
+* authors: Isabeau Cantoran, Kian Naderi, Jacob Carrasco. (The Farklers)
+* class: CS 4450.01 - Computer Graphics
+*
+* assignment: Semester Project - Final Check Point
+* date last modified: 10/29/2026
+*
+* purpose: A class for UI buttons, handles their click action, hover and click feed back, basically
+* any function or asthetic need that a good button should have.
+*
+****************************************************************
+*/
+
 package VoxelWorldPackage;
 
 import org.lwjgl.input.Mouse;

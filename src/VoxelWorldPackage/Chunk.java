@@ -3,7 +3,7 @@
 * authors: Isabeau Cantoran, Kian Naderi, Jacob Carrasco. (The Farklers)
 * class: CS 4450.01 - Computer Graphics
 *
-* assignment: Check Point 2
+* assignment: Semester Project - Final Check Point
 * date last modified: 11/30/2026
 *
 * purpose: Builds a Chunk object out of Blocks by inserting the geometry data into the GLBuffer,
@@ -184,7 +184,8 @@ public class Chunk {
         };
     }
     
-    // TODO: rework to get texture mapping working
+    //Method: GetCubeColor
+    //Purpose: Give a block a base color, to be overrided by a texture
     private float[][] getCubeColor(Block block) 
     {
         float[][] white = {
@@ -388,8 +389,7 @@ public class Chunk {
         // 65 0.85 : The Maze(tm)
         //75 0.75 : More Karst like plateaus
         SimplexNoise Karst = new SimplexNoise(85, 0.75, seed + 1); //Should be hyper vertical structures
-        //SimplexNoise pillars = new SimplexNoise(65, 0.65, seed + 2);
-
+        
         Blocks = new Block[CHUNK_SIZE][CHUNK_SIZE][CHUNK_SIZE];
         int chance = 0;
         for (int x = 0; x < CHUNK_SIZE; x++) 
@@ -404,9 +404,6 @@ public class Chunk {
                 double base = (hills.getNoise(wx, wz) - 0.15);  // about -1 to 1, minus 0.15 for more visible water
                 double m = (Karst.getNoise(wx, wz) + 1) / 2;    // 0 to 1
                 m = m * m * m * m; //* m;                              // More m's means more rare
-                //Trying my darndest to get am mix of Karst with pillars
-                //double n = (pillars.getNoise(wx, wz));
-                //n = n * n * n; //* n;
 
                 //Adds sea level
                 int height = (int) (SEA_LEVEL + base * 4 + m * (CHUNK_SIZE - SEA_LEVEL - 2));
@@ -572,7 +569,6 @@ public class Chunk {
 
     public Chunk(int startX, int startY, int startZ, int seed, int terrainFlag) 
     {
-
         //height = (startY + (int)(100*noise.getNoise(i,j,k)) * CUBE_LENGTH);
         // This is how we find the sprite file in our directory
         try {
@@ -581,19 +577,13 @@ public class Chunk {
             System.out.print("ER-ROAR!");
             e.printStackTrace();
         }
-        
-        
-        
         // Initialize handles exactly once here
         VBOColorHandle = glGenBuffers();
         VBOVertexHandle = glGenBuffers();
         VBOTextureHandle = glGenBuffers();
-        
         StartX = startX;
         StartY = startY;
         StartZ = startZ;
-        
-        
         switch(terrainFlag)
         {
             case 1:
@@ -608,9 +598,6 @@ public class Chunk {
                 break;
             }
         }
-        
-        
         rebuildMesh(startX, startY, startZ);
-
     }
 }
